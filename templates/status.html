@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}PLC Status – EMS Collector{% endblock %}
+{% block content %}
+<div class="window">
+  <div class="toolbar">
+    <h1>PLC Status</h1>
+    <span class="totals" data-live="totals">
+      {% for s, n in totals.items() %}<span class="badge {{ s if n else 'DISABLED' }}">{{ n }} {{ s | capitalize }}</span>{% endfor %}
+    </span>
+    <span class="segmented" role="group" aria-label="Report period">
+      {% for key, p in periods.items() %}<a href="{{ url_for('status', period=key) }}" {% if key == period %}aria-current="true"{% endif %}>{{ p[0] }}</a>{% endfor %}
+    </span>
+    <form method="post" action="{{ url_for('check_now') }}"><input type="hidden" name="period" value="{{ period }}"><button>Check now</button></form>
+  </div>
+  <div class="grid" id="hosts">
+    <table>
+      <thead><tr>
+        <th>PLC</th><th>Address</th><th>Status</th><th>Duration</th><th>Last check</th><th class="n">Latency</th>
+        <th class="axis"><span>{{ start | when }}</span><span>Now</span></th>
+        <th class="n">Uptime</th><th class="n">Down</th><th class="n">No data</th><th class="n">Outages</th><th class="n">Downtime</th>
+        <th>Scan</th><th>Status information</th>
+      </tr></thead>
+      <tbody data-live="hosts">
+      {% for p in cfg.plcs %}
+        {% set s = status.get(p.name) or {} %}{% set h = host_state(p) %}{% set scan = scan_state(p) %}{% set r = report[p.name] %}
+        <tr>
+          <td><a href="{{ url_for('plcs', plc=p.name) }}">{{ p.name }}</a></td>
+          <td>{{ p.ip }}</td>
+          <td class="state {{ h }}">{{ h }}</td>
+          <td>{{ ((now - s.since).total_seconds() if s.since else none) | duration }}</td>
+          <td>{{ s.checked | default(none) | when }}</td>
+          <td class="n">{{ s.latency | default(none) | fixed(0, " ms") }}</td>
+          <td><div class="timeline" role="img" aria-label="Up {{ r.up | fixed }}%, down {{ r.down | fixed }}%, no data {{ r.nodata | fixed }}%">
+            {%- for g in r.segments %}<i class="{{ 'UP' if g.up else 'DOWN' }}" style="left:{{ '%.3f' % g.left }}%;width:{{ '%.3f' % g.width }}%" title="{{ 'Up' if g.up else 'Down' }} {{ g.start | when }} to {{ g.end | when }}"></i>{% endfor -%}
+          </div></td>
+          <td class="n strong">{{ r.uptime | fixed(2, "%") }}</td>
+          <td class="n">{{ r.down | fixed(2, "%") }}</td>
+          <td class="n">{{ r.nodata | fixed(2, "%") }}</td>
+          <td class="n">{{ r.outages }}</td>
+          <td class="n">{{ r.downtime | duration if r.downtime else "–" }}</td>
+          <td class="state {{ scan[0] }}">{{ scan[0] }}</td>
+          <td class="info" title="{{ scan[1] }}">{{ scan[1] }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="14">No PLCs configured. Add one under Configure.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="legend"><i class="UP"></i>Up <i class="DOWN"></i>Down <i></i>No data (not checked) <span>Uptime is the share of checked time that the S7 port answered. Checked every {{ "%g" % cfg.status_check_minutes }} min.</span></p>
+  <h2 class="bar">Event log</h2>
+  <div class="grid log" id="events">
+    <table>
+      <thead><tr><th>Time</th><th>PLC</th><th>Event</th><th>Lasted</th></tr></thead>
+      <tbody data-live="events">
+      {% for ts, name, g in events %}
+        <tr><td>{{ ts | when }}</td><td>{{ name }}</td><td><span class="badge {{ 'UP' if g.up else 'DOWN' }}">{{ "UP" if g.up else "DOWN" }}</span></td><td>{{ (g.end - g.start).total_seconds() | duration }}</td></tr>
+      {% else %}
+        <tr><td colspan="4">{{ "No changes in this period." if have_report else "The report needs the database, which is not available." }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

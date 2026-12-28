@@ -9,21 +9,26 @@
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="{{ url_for('index') }}">EMS Collector</a>
-    <span data-live="db">
-      {% if store.error %}<span class="state bad">Database: {{ store.error }}</span>
-      {% else %}<span class="state ok">Database connected</span>{% endif %}
-      {% if store.buffered > 5000 or store.error %}<small>{{ "{:,}".format(store.buffered) }} values waiting</small>{% endif %}
-      {% if store.dropped %}<small class="error">{{ "{:,}".format(store.dropped) }} values lost</small>{% endif %}
-    </span>
-    <span id="stale" class="state bad" role="status" hidden>Page not updating</span>
-  </header>
+  <nav><a href="{{ url_for('home') }}">EMS Collector</a></nav>
   <main>
     {% for category, message in get_flashed_messages(with_categories=true) %}
-    <p class="flash {{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+    <p class="notice {{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
     {% endfor %}
     {% block content %}{% endblock %}
   </main>
+  <footer>
+    <span data-live="db">
+      {%- if store.error %}<b class="dot down"></b>Database: {{ store.error }}{% else %}<b class="dot up"></b>Database connected{% endif -%}
+    </span>
+    <span data-live="buffer">{{ "{:,}".format(store.buffered) }} values waiting to be saved{% if store.dropped %}, <strong>{{ "{:,}".format(store.dropped) }} lost</strong>{% endif %}</span>
+    <span class="end" id="stale" role="status" hidden><b class="dot down"></b>No answer from the server, values are old</span>
+    <span class="end" data-live="now">Updated {{ now | when }}</span>
+  </footer>
+  <dialog id="confirm" aria-labelledby="question">
+    <form method="dialog">
+      <p id="question"></p>
+      <div class="buttons"><button value="no">Cancel</button><button value="yes" class="danger">Remove</button></div>
+    </form>
+  </dialog>
 </body>
 </html>

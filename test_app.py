@@ -4,6 +4,7 @@ import shutil
 import struct
 import tempfile
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from snap7.server import Server
@@ -12,7 +13,7 @@ from snap7.type import SrvArea
 from app import create_app
 from config import Config, find
 from scanner import Scanner, decode, plan
-from store import Store
+from store import Store, availability
 
 PORT = 11102
 
@@ -59,41 +60,54 @@ def test_app(path):
     web = create_app(config, scanner, store).test_client()
     try:
         plc = {"name": "SIM", "ip": "127.0.0.1", "port": PORT, "rack": 0, "slot": 1, "enabled": "on"}
-        assert web.post("/plcs", data=plc).status_code == 302
-        assert web.post("/plcs", data=plc).status_code == 400, "duplicate PLC"
-        assert web.post("/plcs", data=plc | {"name": "X", "ip": "nope"}).status_code == 400
-        assert web.post("/plcs", data=plc | {"name": "X"}, headers={"Origin": "http://evil.example"}).status_code == 403
+        assert web.post("/configure/plcs", data=plc).status_code == 302
+        assert web.post("/configure/plcs", data=plc).status_code == 400, "duplicate PLC"
+        assert web.post("/configure/plcs", data=plc | {"name": "X", "ip": "nope"}).status_code == 400
+        assert web.post("/configure/plcs", data=plc | {"name": "X"}, headers={"Origin": "http://evil.example"}).status_code == 403
         good = {"tag_name": "KWH", "db_number": 8, "data_type": "real", "offset": 0}
-        assert web.post("/plc/SIM/tags", data=good).status_code == 302
-        assert web.post("/plc/SIM/tags", data=good).status_code == 400, "duplicate tag"
-        assert web.post("/plc/SIM/tags", data=good | {"tag_name": "F", "data_type": "bool", "byte": 1, "bit": 8}).status_code == 400
+        assert web.post("/configure/tags?plc=SIM", data=good).status_code == 302
+        assert web.post("/configure/tags?plc=SIM", data=good).status_code == 400, "duplicate tag"
+        assert web.post("/configure/tags?plc=SIM", data=good | {"tag_name": "F", "data_type": "bool", "byte": 1, "bit": 8}).status_code == 400
         # A tag in a DB that does not exist must not take the good one down.
-        assert web.post("/plc/SIM/tags", data=good | {"tag_name": "LOST", "db_number": 77}).status_code == 302
+        assert web.post("/configure/tags?plc=SIM", data=good | {"tag_name": "LOST", "db_number": 77}).status_code == 302
         w = scanner.workers["SIM"]
         wait_for(lambda: w.values.get("KWH") == 12.5 and "LOST" in w.tag_errors)
         assert store.queue[-1][1:] == ("SIM", [("KWH", 12.5)])
         wait_for(lambda: scanner.status.get("SIM", {}).get("up"))
-        page = web.get("/plc/SIM").text
-        assert "12.5" in page and "1 tag errors" in page
-        assert web.post("/plc/SIM/tags", data=good | {"original": "KWH", "offset": 4}).status_code == 302
+        assert "12.5" in web.get("/configure/tags?plc=SIM").text
+        assert "1 of 2 tags cannot be read" in web.get("/status").text
+        for url in ("/", "/configure/plcs", "/configure/plcs?plc=SIM", "/configure/tags?plc=SIM&tag=KWH", "/configure/timing"):
+            assert web.get(url).status_code == 200, url
+        assert web.get("/configure/plcs?plc=NOPE").status_code == 404
+        assert web.post("/configure/tags?plc=SIM&tag=KWH", data=good | {"offset": 4}).status_code == 302
         w = scanner.workers["SIM"]
         wait_for(lambda: w.values.get("KWH") == 99.0)
 
         server.stop()
         wait_for(lambda: w.error, 20)
         scanner.check()
-        assert scanner.status["SIM"]["up"] is False and "Offline" in web.get("/").text
+        assert scanner.status["SIM"]["up"] is False and "DOWN" in web.get("/status").text
 
-        assert web.post("/settings", data={"scan_interval": 2, "status_check_minutes": 0}).status_code == 302
+        assert web.post("/configure/timing", data={"scan_interval": 2, "status_check_minutes": 0}).status_code == 400
         assert config.data["scan_interval"] == 0.5, "invalid settings must change nothing"
-        web.post("/settings", data={"scan_interval": 2, "status_check_minutes": 10})
+        web.post("/configure/timing", data={"scan_interval": 2, "status_check_minutes": 10})
         assert Config(path).data["status_check_minutes"] == 10
-        web.post("/plc/SIM/tags/delete", data={"tag_name": "LOST"})
+        web.post("/configure/tags/delete?plc=SIM&tag=LOST")
         assert not find(Config(path).data["plcs"][0]["tags"], "tag_name", "LOST")
-        web.post("/plc/SIM/delete")
+        web.post("/configure/plcs/delete?plc=SIM")
         assert not config.data["plcs"] and not scanner.workers
     finally:
         server.stop()
+
+
+def test_availability():
+    t = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    at = lambda h: t + timedelta(hours=h)
+    # up before and into the window, 1 h down, 1 h without data, still down 1 h, up again
+    r = availability([(True, at(-5), at(4)), (False, at(4), at(5)), (False, at(6), at(7)), (True, at(7), at(99))], t, at(10))
+    assert [round(r[k], 6) for k in ("up", "down", "nodata", "uptime")] == [70, 20, 10, round(700 / 9, 6)]
+    assert (r["outages"], r["downtime"], len(r["segments"])) == (1, 7200, 4)
+    assert availability([], t, at(1))["uptime"] is None
 
 
 def test_buffer_limit():
@@ -109,6 +123,7 @@ if __name__ == "__main__":
     try:
         test_shipped_config(Path(__file__).with_name("historian_config.json"))
         test_decode()
+        test_availability()
         test_buffer_limit()
         test_app(tmp / "config.json")
     finally:

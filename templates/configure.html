@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Configure – EMS Collector{% endblock %}
+{% block content %}
+<div class="window">
+  <div class="tabs" role="navigation" aria-label="Configure">
+    {% for key, label in (("plcs", "PLCs"), ("tags", "Tags"), ("timing", "Timing")) %}
+    <a href="{{ url_for(key) }}" {% if key == tab %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </div>
+  <div class="panes {{ tab }}">{% block panes %}{% endblock %}</div>
+</div>
+{% endblock %}

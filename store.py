@@ -16,18 +16,52 @@ CREATE TABLE IF NOT EXISTS samples (
 CREATE INDEX IF NOT EXISTS samples_tag_ts ON samples (tag_id, ts);
 CREATE TABLE IF NOT EXISTS status_log (
     ts timestamptz NOT NULL, plc text NOT NULL, up boolean NOT NULL, latency_ms real);
+ALTER TABLE status_log ADD COLUMN IF NOT EXISTS valid_s real NOT NULL DEFAULT 300;
 CREATE INDEX IF NOT EXISTS status_log_plc_ts ON status_log (plc, ts);
 CREATE OR REPLACE VIEW history AS
     SELECT s.ts, t.plc, t.name AS tag, s.value FROM samples s JOIN tags t ON t.id = s.tag_id;
 """
 
-UPTIME = """
-SELECT avg(up::int) FILTER (WHERE ts > now() - interval '24 hours') * 100,
-       avg(up::int) FILTER (WHERE ts > now() - interval '7 days') * 100,
-       (SELECT min(ts) FROM status_log WHERE plc = %(plc)s AND ts > coalesce(
-           (SELECT max(ts) FROM status_log WHERE plc = %(plc)s AND up <> %(up)s), '-infinity'))
-FROM status_log WHERE plc = %(plc)s AND ts > now() - interval '7 days'
+SINCE = """
+SELECT min(ts) FROM status_log WHERE plc = %(plc)s AND ts > coalesce(
+    (SELECT max(ts) FROM status_log WHERE plc = %(plc)s AND up <> %(up)s), '-infinity')
 """
+
+# One row per unbroken run of equal check results. A result holds until the next check, but at most 1.5 check
+# intervals: after that nobody was looking, and the time counts as "no data" rather than up or down.
+RUNS = """
+WITH checks AS (
+    SELECT plc, ts, up, least(lead(ts) OVER w, ts + valid_s * 1.5 * interval '1 second') AS until
+    FROM status_log WHERE ts > %s - interval '36 hours' WINDOW w AS (PARTITION BY plc ORDER BY ts)
+), marked AS (
+    SELECT *, (lag(up) OVER w IS DISTINCT FROM up OR lag(until) OVER w < ts)::int AS starts
+    FROM checks WINDOW w AS (PARTITION BY plc ORDER BY ts)
+), numbered AS (
+    SELECT *, sum(starts) OVER (PARTITION BY plc ORDER BY ts) AS run FROM marked
+)
+SELECT plc, up, min(ts), max(until) FROM numbered GROUP BY plc, run, up ORDER BY plc, min(ts)
+"""
+
+
+def availability(runs, start, end):
+    """Summarise [(up, from, to)] over a window: percentages, outage count, downtime and timeline segments."""
+    total = (end - start).total_seconds()
+    seconds, outages, segments = {True: 0.0, False: 0.0}, 0, []
+    was_up = True
+    for up, a, b in runs:
+        a, b = max(a, start), min(b, end)
+        if b <= a:
+            continue
+        length = (b - a).total_seconds()
+        seconds[up] += length
+        outages += was_up and not up  # a gap in the data does not split one outage into two
+        was_up = up
+        segments.append({"up": up, "start": a, "end": b, "left": (a - start).total_seconds() / total * 100,
+                         "width": length / total * 100})
+    known = seconds[True] + seconds[False]
+    return {"up": seconds[True] / total * 100, "down": seconds[False] / total * 100,
+            "nodata": (total - known) / total * 100, "uptime": seconds[True] / known * 100 if known else None,
+            "outages": outages, "downtime": seconds[False], "segments": segments}
 
 
 class Store(threading.Thread):
@@ -105,7 +139,7 @@ class Store(threading.Thread):
                     for ts, plc, values in batch for tag, value in values)))
 
     def record_status(self, rows):
-        """Save (ts, plc, up, latency_ms) rows; return {plc: (pct_24h, pct_7d, since)}, empty if the DB is down."""
+        """Save (ts, plc, up, latency_ms, valid_s) rows; return {plc: up/down since}, empty if the DB is down."""
         self.status_rows.extend(rows)
         try:
             conn = psycopg2.connect("", connect_timeout=5, application_name="ems-status")
@@ -114,15 +148,28 @@ class Store(threading.Thread):
         try:
             with conn, conn.cursor() as c:
                 c.execute(SCHEMA)
-                c.executemany("INSERT INTO status_log VALUES (%s, %s, %s, %s)", list(self.status_rows))
+                c.executemany("INSERT INTO status_log (ts, plc, up, latency_ms, valid_s) VALUES (%s, %s, %s, %s, %s)", list(self.status_rows))
                 out = {}
-                for _, plc, up, _ in rows:
-                    c.execute(UPTIME, {"plc": plc, "up": up})
-                    out[plc] = c.fetchone()
+                for _, plc, up, _, _ in rows:
+                    c.execute(SINCE, {"plc": plc, "up": up})
+                    out[plc] = c.fetchone()[0]
             self.status_rows.clear()
             return out
         except psycopg2.Error:
             log.exception("status log write failed; will retry")
             return {}
+        finally:
+            conn.close()
+
+    def runs(self, start):
+        """{plc: [(up, from, to)]} since start. Raises psycopg2.Error when the database is unavailable."""
+        conn = psycopg2.connect("", connect_timeout=5, application_name="ems-report")
+        try:
+            with conn, conn.cursor() as c:
+                c.execute(RUNS, (start,))
+                out = {}
+                for plc, up, a, b in c:
+                    out.setdefault(plc, []).append((up, a, b))
+                return out
         finally:
             conn.close()

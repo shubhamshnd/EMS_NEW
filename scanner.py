@@ -132,7 +132,7 @@ class Scanner:
     def __init__(self, config, store):
         self.config, self.store = config, store
         self.workers = {}
-        self.status = {}  # plc -> dict(up, latency, checked, day, week, since)
+        self.status = {}  # plc -> dict(up, latency, checked, since)
         self.lock = threading.Lock()
         self.wake = threading.Event()
 
@@ -163,12 +163,11 @@ class Scanner:
             return
         with ThreadPoolExecutor(min(32, len(plcs))) as pool:
             latencies = list(pool.map(reachable, plcs))
-        ts = now()
-        rows = [(ts, p["name"], ms is not None, ms) for p, ms in zip(plcs, latencies)]
-        uptime = self.store.record_status(rows)
-        self.status = {
-            plc: dict(zip(("day", "week", "since"), uptime.get(plc, (None,) * 3)), up=up, latency=ms, checked=ts)
-            for ts, plc, up, ms in rows}
+        ts, valid = now(), self.config.data["status_check_minutes"] * 60
+        rows = [(ts, p["name"], ms is not None, ms, valid) for p, ms in zip(plcs, latencies)]
+        since = self.store.record_status(rows)
+        self.status = {plc: {"up": up, "latency": ms, "checked": ts, "since": since.get(plc)}
+                       for ts, plc, up, ms, _ in rows}
 
     def check_loop(self):
         while True:

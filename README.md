@@ -34,11 +34,11 @@ anyone who can open the page can change the configuration. Limit the firewall ru
   restart the task.
 - Each PLC is scanned independently, so a dead PLC does not delay the others. It is retried every 10 seconds, or at
   its scan interval if that is longer.
-- A status check is a connection to the PLC's S7 port. Uptime is the share of checks that succeeded; time when the app
-  was not running is not counted.
+- A status check is a connection to the PLC's S7 port. Uptime is the share of checked time that the port
+  answered. Time when nothing was checked (app stopped) is reported separately as "No data".
 - If PostgreSQL is down, up to 1,000,000 values are kept in memory and written when it returns. They are lost if the
   app stops first.
-- "Tag errors" means the PLC answered but refused a read: usually a wrong DB number, an offset past the end of the DB,
+- Scan state WARNING means the PLC answered but refused a read: usually a wrong DB number, an offset past the end of the DB,
   or "Optimized block access" enabled on the DB. S7-1200/1500 also need PUT/GET access permitted.
 
 ## Reading the data

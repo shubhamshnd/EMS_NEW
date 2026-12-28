@@ -1,16 +1,19 @@
 import logging
 import logging.handlers
 import os
+from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import psycopg2
 from flask import Flask, abort, flash, redirect, render_template, request, url_for
 
 from config import SIZES, Config, find
-from scanner import Scanner
-from store import Store
+from scanner import Scanner, now
+from store import Store, availability
 
 BASE = Path(__file__).resolve().parent
+PERIODS = {"24h": ("Last 24 hours", 1), "7d": ("Last 7 days", 7), "30d": ("Last 30 days", 30)}
 
 
 def load_env(path):
@@ -44,26 +47,43 @@ def create_app(config, scanner, store):
     def value(v):
         return f"{v:.7g}" if isinstance(v, float) else v
 
-    def state(plc):
-        """(css class, label) combining the reachability check with the scan result."""
+    @app.template_filter("duration")
+    def duration(seconds):
+        if seconds is None:
+            return "–"
+        d, rest = divmod(int(seconds), 86400)
+        h, rest = divmod(rest, 3600)
+        m, sec = divmod(rest, 60)
+        return f"{d}d {h}h {m}m" if d else f"{h}h {m}m {sec}s" if h else f"{m}m {sec}s"
+
+    def host_state(plc):
+        """Result of the periodic reachability check."""
         if not plc["enabled"]:
-            return "off", "Disabled"
-        w, s = scanner.workers.get(plc["name"]), scanner.status.get(plc["name"])
-        if w and w.last_scan and not w.error:
-            return ("warn", f"{len(w.tag_errors)} tag errors") if w.tag_errors else ("ok", "Online")
-        if s and not s["up"]:
-            return "bad", "Offline"
-        if w and w.error:
-            return "warn", "Scan failing"
-        return "off", "Connecting"
+            return "DISABLED"
+        s = scanner.status.get(plc["name"])
+        return "PENDING" if not s else "UP" if s["up"] else "DOWN"
+
+    def scan_state(plc):
+        """(state, explanation) of the tag scan."""
+        w = scanner.workers.get(plc["name"])
+        if not plc["enabled"] or not w:
+            return "DISABLED", "Not scanned"
+        if w.error:
+            return "CRITICAL", w.error
+        if not w.last_scan:
+            return "PENDING", "Waiting for the first scan"
+        if w.tag_errors:
+            return "WARNING", f"{len(w.tag_errors)} of {len(plc['tags'])} tags cannot be read"
+        return "OK", f"{len(plc['tags'])} tags read in {w.times[-1]:.0f} ms"
 
     @app.context_processor
     def common():
-        return {"cfg": config.data, "store": store, "workers": scanner.workers,
-                "status": scanner.status, "state": state, "types": list(SIZES)}
-
-    def plc_or_404(name):
-        return find(config.data["plcs"], "name", name) or abort(404)
+        plcs = config.data["plcs"]
+        hosts = [host_state(p) for p in plcs]
+        return {"cfg": config.data, "store": store, "workers": scanner.workers, "status": scanner.status,
+                "host_state": host_state, "scan_state": scan_state, "types": list(SIZES), "now": now(),
+                "totals": {s: hosts.count(s) for s in ("UP", "DOWN", "PENDING", "DISABLED")},
+                "tag_count": sum(len(p["tags"]) for p in plcs)}
 
     def save(change, message):
         try:
@@ -76,79 +96,123 @@ def create_app(config, scanner, store):
         return True
 
     @app.get("/")
-    def index():
-        return render_template("index.html", form={"rack": 0, "slot": 1, "enabled": True})
+    def home():
+        return render_template("home.html")
 
-    @app.post("/settings")
-    def settings():
-        fields = {k: request.form.get(k) for k in ("scan_interval", "status_check_minutes")}
-        save(lambda c: c.update(fields), "Settings saved.")
-        return redirect(url_for("index"))
+    reports = {}  # period -> (time of the check it includes, runs); a new check makes it stale
 
-    def plc_fields():
-        f = {k: request.form.get(k, "") for k in ("ip", "port", "rack", "slot", "scan_interval")}
-        return f | {"enabled": "enabled" in request.form}
+    @app.get("/status")
+    def status():
+        period = request.args.get("period")
+        if period not in PERIODS:
+            period = "24h"
+        end = now()
+        start = end - timedelta(days=PERIODS[period][1])
+        latest = max((s["checked"] for s in scanner.status.values()), default=None)
+        if not store.error and (period not in reports or reports[period][0] != latest):
+            try:
+                reports[period] = latest, store.runs(start)
+            except psycopg2.Error:
+                logging.getLogger("app").exception("status report failed")
+        runs = reports.get(period, (None, None))[1]
+        report = {p["name"]: availability((runs or {}).get(p["name"], []), start, end) for p in config.data["plcs"]}
+        # Real changes only: coming back unchanged after a gap in the data is not an event.
+        events = sorted(((seg["start"], name, seg) for name, r in report.items()
+                         for before, seg in zip(r["segments"], r["segments"][1:]) if seg["up"] != before["up"]),
+                        key=lambda e: e[:2], reverse=True)
+        return render_template("status.html", periods=PERIODS, period=period, report=report, events=events[:200],
+                               have_report=runs is not None, start=start, end=end)
 
-    @app.post("/plcs")
-    def add_plc():
-        new = plc_fields() | {"name": request.form.get("name", "").strip(), "tags": []}
-        if save(lambda c: c["plcs"].append(new), "PLC added. Now add its tags."):
-            return redirect(url_for("plc", name=new["name"]))
-        return render_template("index.html", form=new), 400
+    @app.post("/status/check")
+    def check_now():
+        scanner.wake.set()
+        return redirect(url_for("status", period=request.form.get("period")))
 
-    @app.get("/plc/<name>")
-    def plc(name):
-        p = plc_or_404(name)
-        editing = find(p["tags"], "tag_name", request.args.get("edit"))
-        return render_template("plc.html", plc=p, form=p, tag=editing or {}, editing=bool(editing))
+    def selected_plc():
+        """The PLC named in the query string, 404 if it is unknown, None if not given."""
+        name = request.args.get("plc")
+        return (find(config.data["plcs"], "name", name) or abort(404)) if name else None
 
-    @app.post("/plc/<name>")
-    def edit_plc(name):
-        p, fields = plc_or_404(name), plc_fields()
-        if save(lambda c: find(c["plcs"], "name", name).update(fields), "PLC saved."):
-            return redirect(url_for("plc", name=name))
-        return render_template("plc.html", plc=p, form=p | fields, tag={}, editing=False), 400
+    @app.get("/configure")
+    def configure():
+        return redirect(url_for("plcs"))
 
-    @app.post("/plc/<name>/delete")
-    def delete_plc(name):
-        plc_or_404(name)
-        save(lambda c: c["plcs"].remove(find(c["plcs"], "name", name)),
-             f"{name} removed. Its stored history is kept.")
-        return redirect(url_for("index"))
+    @app.get("/configure/plcs")
+    def plcs():
+        plc = selected_plc()
+        return render_template("plcs.html", tab="plcs", plc=plc, form=plc or {"rack": 0, "slot": 1, "enabled": True})
 
-    @app.post("/plc/<name>/tags")
-    def save_tag(name):
-        p = plc_or_404(name)
-        tag = {k: request.form.get(k, "") for k in ("tag_name", "db_number", "data_type", "offset", "byte", "bit")}
-        original = request.form.get("original")
+    @app.post("/configure/plcs")
+    def save_plc():
+        plc = selected_plc()
+        fields = {k: request.form.get(k, "") for k in ("ip", "port", "rack", "slot", "scan_interval")}
+        fields["enabled"] = "enabled" in request.form
+        if plc:  # the name ties a PLC to its history, so it is fixed
+            name = plc["name"]
+            done = save(lambda c: find(c["plcs"], "name", name).update(fields), f"{name} saved.")
+        else:
+            name = fields["name"] = request.form.get("name", "").strip()
+            done = save(lambda c: c["plcs"].append(fields | {"tags": []}), f"{name} added. Add its tags on the Tags tab.")
+        if done:
+            return redirect(url_for("plcs", plc=name))
+        return render_template("plcs.html", tab="plcs", plc=plc, form=(plc or {}) | fields), 400
+
+    @app.post("/configure/plcs/delete")
+    def delete_plc():
+        name = (selected_plc() or abort(404))["name"]
+        save(lambda c: c["plcs"].remove(find(c["plcs"], "name", name)), f"{name} removed. Its stored history is kept.")
+        return redirect(url_for("plcs"))
+
+    @app.get("/configure/tags")
+    def tags():
+        plc = selected_plc() or next(iter(config.data["plcs"]), None)
+        tag = find(plc["tags"], "tag_name", request.args.get("tag")) if plc else None
+        return render_template("tags.html", tab="tags", plc=plc, tag=tag, form=tag or {})
+
+    @app.post("/configure/tags")
+    def save_tag():
+        plc = selected_plc() or abort(404)
+        name, original = plc["name"], request.args.get("tag")
+        fields = {k: request.form.get(k, "") for k in ("tag_name", "db_number", "data_type", "offset", "byte", "bit")}
         if original:
-            tag["tag_name"] = original  # the name ties a tag to its history, so it is fixed
+            fields["tag_name"] = original  # fixed for the same reason as the PLC name
 
         def change(c):
             tags = find(c["plcs"], "name", name)["tags"]
             if not original:
-                tags.append(tag)
+                tags.append(fields)
                 return
             old = find(tags, "tag_name", original)
             if not old:
                 raise ValueError(f"Tag {original} no longer exists.")
-            tags[tags.index(old)] = tag
+            tags[tags.index(old)] = fields
 
-        if save(change, f"Tag {tag['tag_name']} saved."):
-            return redirect(url_for("plc", name=name, _anchor="tag-form"))
-        return render_template("plc.html", plc=p, form=p, tag=tag, editing=bool(original)), 400
+        if save(change, f"Tag {fields['tag_name']} saved."):
+            return redirect(url_for("tags", plc=name, tag=original))
+        return render_template("tags.html", tab="tags", plc=plc, tag=find(plc["tags"], "tag_name", original),
+                               form=fields), 400
 
-    @app.post("/plc/<name>/tags/delete")
-    def delete_tag(name):
-        plc_or_404(name)
-        gone = request.form.get("tag_name")
+    @app.post("/configure/tags/delete")
+    def delete_tag():
+        name, gone = (selected_plc() or abort(404))["name"], request.args.get("tag")
 
         def change(c):
             p = find(c["plcs"], "name", name)
             p["tags"] = [t for t in p["tags"] if t["tag_name"] != gone]
 
         save(change, f"Tag {gone} removed. Its stored history is kept.")
-        return redirect(url_for("plc", name=name))
+        return redirect(url_for("tags", plc=name))
+
+    @app.get("/configure/timing")
+    def timing():
+        return render_template("timing.html", tab="timing", form=config.data)
+
+    @app.post("/configure/timing")
+    def save_timing():
+        fields = {k: request.form.get(k) for k in ("scan_interval", "status_check_minutes")}
+        if save(lambda c: c.update(fields), "Timing saved."):
+            return redirect(url_for("timing"))
+        return render_template("timing.html", tab="timing", form=fields), 400
 
     return app
 
