@@ -1,0 +1,5122 @@
+{
+  "scan_interval": 5,
+  "plcs": [
+    {
+      "name": "PLC1_SS1",
+      "ip": "10.81.110.17",
+      "rack": 0,
+      "slot": 1,
+      "enabled": true,
+      "tags": [
+        {
+          "tag_name": "HT_INCOMER1_KVAH",
+          "offset": 0,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER1_KVARH",
+          "offset": 4,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER1_KWH",
+          "offset": 8,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER1_CURRENT",
+          "offset": 12,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER1_VOLTAGE",
+          "offset": 16,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER1_POWER",
+          "offset": 20,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER1_THD_V1",
+          "offset": 24,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER1_THD_V2",
+          "offset": 28,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER1_THD_V3",
+          "offset": 32,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER1_THD_I1",
+          "offset": 36,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER1_THD_I2",
+          "offset": 40,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER1_THD_I3",
+          "offset": 44,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_KVAH",
+          "offset": 48,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_KVARH",
+          "offset": 52,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_KWH",
+          "offset": 56,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_CURRENT",
+          "offset": 60,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_VOLTAGE",
+          "offset": 64,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_POWER",
+          "offset": 68,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_THD_V1",
+          "offset": 72,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_THD_V2",
+          "offset": 76,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_THD_V3",
+          "offset": 80,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_THD_I1",
+          "offset": 84,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_THD_I2",
+          "offset": 88,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_INCOMER2_THD_I3",
+          "offset": 92,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_D2_CONVEYOR_KWH",
+          "offset": 96,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_D2_CONVEYOR_CURRENT",
+          "offset": 100,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_R3_1_CONVEYOR_KWH",
+          "offset": 104,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_R3_1_CONVEYOR_CURRENT",
+          "offset": 108,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_LIQUID_TERMINAL_KWH",
+          "offset": 112,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_LIQUID_TERMINAL_CURRENT",
+          "offset": 116,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SCR01_KWH",
+          "offset": 120,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SCR01_CURRENT",
+          "offset": 124,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS06_IC01_KWH",
+          "offset": 128,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS06_IC01_CURRENT",
+          "offset": 132,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS06_IC01_VOLTAGE",
+          "offset": 136,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS06_IC01_POWER",
+          "offset": 140,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS03_IC01_KWH",
+          "offset": 144,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS03_IC01_CURRENT",
+          "offset": 148,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS03_IC01_VOLTAGE",
+          "offset": 152,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS03_IC01_POWER",
+          "offset": 156,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "TRANSFORMER01_800KVA_KWH",
+          "offset": 160,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "TRANSFORMER01_800KVA_CURRENT",
+          "offset": 164,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "TRANSFORMER01_800KVA_VOLTAGE",
+          "offset": 168,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "TRANSFORMER01_800KVA_POWER",
+          "offset": 172,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS03_IC02_KWH",
+          "offset": 176,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS03_IC02_CURRENT",
+          "offset": 180,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS03_IC02_VOLTAGE",
+          "offset": 184,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS03_IC02_POWER",
+          "offset": 188,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS02_IC02_KWH",
+          "offset": 192,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS02_IC02_CURRENT",
+          "offset": 196,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS02_IC02_VOLTAGE",
+          "offset": 200,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS02_IC02_POWER",
+          "offset": 204,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SCR02_KWH",
+          "offset": 208,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SCR02_CURRENT",
+          "offset": 212,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_R3_2_CONVEYOR_KWH",
+          "offset": 216,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_R3_2_CONVEYOR_CURRENT",
+          "offset": 220,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_R4_CONVEYOR_KWH",
+          "offset": 224,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_R4_CONVEYOR_CURRENT",
+          "offset": 228,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_D1_CONVEYOR_KWH",
+          "offset": 232,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_D1_CONVEYOR_CURRENT",
+          "offset": 236,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS06_IC02_KWH",
+          "offset": 240,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS06_IC02_CURRENT",
+          "offset": 244,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS06_IC02_VOLTAGE",
+          "offset": 248,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_SS06_IC02_POWER",
+          "offset": 252,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_CAPACITOR1_KWH",
+          "offset": 256,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_CAPACITOR1_CURRENT",
+          "offset": 260,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_CAPACITOR1_VOLTAGE",
+          "offset": 264,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_CAPACITOR1_POWER",
+          "offset": 268,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_CAPACITOR2_KWH",
+          "offset": 272,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_CAPACITOR2_CURRENT",
+          "offset": 276,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_CAPACITOR2_VOLTAGE",
+          "offset": 280,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_CAPACITOR2_POWER",
+          "offset": 284,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PCC1_INCOMER_KWH",
+          "offset": 288,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PCC1_INCOMER_CURRENT",
+          "offset": 292,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PCC1_MLDB_KWH",
+          "offset": 296,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PCC1_MLDB_CURRENT",
+          "offset": 300,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PCC1_MLDB_VOLTAGE",
+          "offset": 304,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PCC1_MLDB_POWER",
+          "offset": 308,
+          "db_number": 8,
+          "data_type": "real"
+        }
+      ]
+    },
+      {
+    "name": "PLC2_SS2",
+    "ip": "10.81.110.18",
+    "rack": 0,
+    "slot": 1,
+    "enabled": true,
+      "tags": [
+      { "tag_name": "IC1_KVAH", "offset": 0, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC1_KVARH", "offset": 4, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC1_KWH", "offset": 8, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC1_CURRENT", "offset": 12, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC1_VOLTAGE", "offset": 16, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC1_POWER_FACTOR", "offset": 20, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC1_THD_V1", "offset": 24, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC1_THD_V2", "offset": 28, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC1_THD_V3", "offset": 32, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC1_THD_I1", "offset": 36, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC1_THD_I2", "offset": 40, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC1_THD_I3", "offset": 44, "db_number": 12, "data_type": "real" },
+
+      { "tag_name": "IC2_KVAH", "offset": 48, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC2_KVARH", "offset": 52, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC2_KWH", "offset": 56, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC2_CURRENT", "offset": 60, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC2_VOLTAGE", "offset": 64, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC2_POWER_FACTOR", "offset": 68, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC2_THD_V1", "offset": 72, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC2_THD_V2", "offset": 76, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC2_THD_V3", "offset": 80, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC2_THD_I1", "offset": 84, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC2_THD_I2", "offset": 88, "db_number": 12, "data_type": "real" },
+      { "tag_name": "IC2_THD_I3", "offset": 92, "db_number": 12, "data_type": "real" },
+
+      { "tag_name": "BERTH_2_KWH", "offset": 96, "db_number": 12, "data_type": "real" },
+      { "tag_name": "BERTH_2_CURRENT", "offset": 100, "db_number": 12, "data_type": "real" },
+      { "tag_name": "BERTH_2_VOLTAGE", "offset": 104, "db_number": 12, "data_type": "real" },
+      { "tag_name": "BERTH_2_POWER_FACTOR", "offset": 108, "db_number": 12, "data_type": "real" },
+
+      { "tag_name": "R1_CONV_KWH", "offset": 112, "db_number": 12, "data_type": "real" },
+      { "tag_name": "R1_CONV_CURRENT", "offset": 116, "db_number": 12, "data_type": "real" },
+
+      { "tag_name": "SHIP1_KWH", "offset": 120, "db_number": 12, "data_type": "real" },
+      { "tag_name": "SHIP1_CURRENT", "offset": 124, "db_number": 12, "data_type": "real" },
+
+      { "tag_name": "SHIP2_KWH", "offset": 128, "db_number": 12, "data_type": "real" },
+      { "tag_name": "SHIP2_CURRENT", "offset": 132, "db_number": 12, "data_type": "real" },
+      { "tag_name": "SHIP2_VOLTAGE", "offset": 136, "db_number": 12, "data_type": "real" },
+      { "tag_name": "SHIP2_POWER_FACTOR", "offset": 140, "db_number": 12, "data_type": "real" },
+
+      { "tag_name": "R2_CONV_KWH", "offset": 144, "db_number": 12, "data_type": "real" },
+      { "tag_name": "R2_CONV_CURRENT", "offset": 148, "db_number": 12, "data_type": "real" },
+
+      { "tag_name": "TR2_KWH", "offset": 152, "db_number": 12, "data_type": "real" },
+      { "tag_name": "TR2_CURRENT", "offset": 156, "db_number": 12, "data_type": "real" },
+      { "tag_name": "TR2_VOLTAGE", "offset": 160, "db_number": 12, "data_type": "real" },
+      { "tag_name": "TR2_POWER_FACTOR", "offset": 164, "db_number": 12, "data_type": "real" },
+
+      { "tag_name": "PCC2_IN_KVAH", "offset": 168, "db_number": 12, "data_type": "real" },
+      { "tag_name": "PCC2_IN_KVARH", "offset": 172, "db_number": 12, "data_type": "real" },
+      { "tag_name": "PCC2_IN_KWH", "offset": 176, "db_number": 12, "data_type": "real" },
+      { "tag_name": "PCC2_IN_CURRENT", "offset": 180, "db_number": 12, "data_type": "real" },
+      { "tag_name": "PCC2_IN_VOLTAGE", "offset": 184, "db_number": 12, "data_type": "real" },
+      { "tag_name": "PCC2_IN_POWER_FACTOR", "offset": 188, "db_number": 12, "data_type": "real" },
+
+      { "tag_name": "PCC2_MLDB_KWH", "offset": 192, "db_number": 12, "data_type": "real" },
+      { "tag_name": "PCC2_MLDB_CURRENT", "offset": 196, "db_number": 12, "data_type": "real" },
+      { "tag_name": "PCC2_MLDB_VOLTAGE", "offset": 200, "db_number": 12, "data_type": "real" },
+      { "tag_name": "PCC2_MLDB_POWER_FACTOR", "offset": 204, "db_number": 12, "data_type": "real" },
+
+      { "tag_name": "PCC2_MLDB2_KWH", "offset": 208, "db_number": 12, "data_type": "real" },
+      { "tag_name": "PCC2_MLDB2_CURRENT", "offset": 212, "db_number": 12, "data_type": "real" },
+      { "tag_name": "PCC2_MLDB2_VOLTAGE", "offset": 216, "db_number": 12, "data_type": "real" },
+      { "tag_name": "PCC2_MLDB2_POWER_FACTOR", "offset": 220, "db_number": 12, "data_type": "real" }
+    ]
+  },
+  {
+  "name": "ABB_PLC",
+  "ip": "10.81.110.26",
+  "rack": 0,
+  "slot": 1,
+  "enabled": true,
+  "tags": [
+    { "tag_name": "JR2A_TPH", "offset": 0, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JR2B_TPH", "offset": 2, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JR2A_TOTALIZER_1", "offset": 4, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JR2A_TOTALIZER_2", "offset": 6, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL1_TPH", "offset": 8, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL2_TPH", "offset": 10, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL3_TPH", "offset": 12, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL4_TPH", "offset": 14, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL5_TPH", "offset": 16, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL6_TPH", "offset": 18, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL1_TOTALIZER", "offset": 20, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL2_TOTALIZER", "offset": 22, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL3_TOTALIZER", "offset": 24, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL4_TOTALIZER", "offset": 26, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL5_TOTALIZER", "offset": 28, "db_number": 2, "data_type": "int" },
+    { "tag_name": "BL6_TOTALIZER", "offset": 30, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JRD1A_TPH", "offset": 32, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JRD1B_TPH", "offset": 34, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JD1A_TPH", "offset": 36, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JD1B_TPH", "offset": 38, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JRD1A_TOTALIZER_1", "offset": 40, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JRD1A_TOTALIZER_2", "offset": 42, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JD1A_TOTALIZER_1", "offset": 44, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JD1A_TOTALIZER_2", "offset": 46, "db_number": 2, "data_type": "int" },
+
+    { "tag_name": "JR1AD1_DRIVE_RUN", "byte": 48, "bit": 0, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JR1AD2_DRIVE_RUN", "byte": 48, "bit": 1, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JR2A_DRIVE_RUN", "byte": 48, "bit": 2, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JR2B_DRIVE_RUN", "byte": 48, "bit": 3, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JR3A_DRIVE_RUN", "byte": 48, "bit": 4, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JR3B_DRIVE_RUN", "byte": 48, "bit": 5, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JR2C_DRIVE_RUN", "byte": 48, "bit": 6, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JRD1AD1_DRIVE_RUN", "byte": 48, "bit": 7, "db_number": 2, "data_type": "bool" },
+
+    { "tag_name": "JRD1AD2_DRIVE_RUN", "byte": 49, "bit": 0, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JRD1BD1_DRIVE_RUN", "byte": 49, "bit": 1, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JRD1BD2_DRIVE_RUN", "byte": 49, "bit": 2, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD2A_DRIVE_RUN", "byte": 49, "bit": 3, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD2B_DRIVE_RUN", "byte": 49, "bit": 4, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD3A_DRIVE_RUN", "byte": 49, "bit": 5, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD5A_DRIVE_RUN", "byte": 49, "bit": 6, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD5B_DRIVE_RUN", "byte": 49, "bit": 7, "db_number": 2, "data_type": "bool" },
+
+    { "tag_name": "JD5C_DRIVE_RUN", "byte": 50, "bit": 0, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD5D_DRIVE_RUN", "byte": 50, "bit": 1, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD1AD1_DRIVE_RUN", "byte": 50, "bit": 2, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD1AD2_DRIVE_RUN", "byte": 50, "bit": 3, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD1BD1_DRIVE_RUN", "byte": 50, "bit": 4, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD1BD2_DRIVE_RUN", "byte": 50, "bit": 5, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD4A_DRIVE_RUN", "byte": 50, "bit": 6, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD4B_DRIVE_RUN", "byte": 50, "bit": 7, "db_number": 2, "data_type": "bool" },
+
+    { "tag_name": "JD5E_DRIVE_RUN", "byte": 51, "bit": 0, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JD5F_DRIVE_RUN", "byte": 51, "bit": 1, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "IO_DIS_SS6_JSR1A_MAC_BCR_RUN", "byte": 51, "bit": 2, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "IO_DIS_SS6_JSR1B_MAC_BCR_RUN", "byte": 51, "bit": 3, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JRE1A_BOOM_CONVEYOR_RUN", "byte": 51, "bit": 4, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "JRE1B_BOOM_CONVEYOR_RUN", "byte": 51, "bit": 5, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "SUL3_RUN", "byte": 51, "bit": 6, "db_number": 2, "data_type": "bool" },
+    { "tag_name": "SUL4_RUN", "byte": 51, "bit": 7, "db_number": 2, "data_type": "bool" },
+
+    { "tag_name": "FINAL_JR2A_TOTALIZER", "offset": 60, "db_number": 2, "data_type": "dint" },
+    { "tag_name": "FINAL_JRD1A_TOTALIZER", "offset": 64, "db_number": 2, "data_type": "dint" },
+    { "tag_name": "FINAL_JD1A_TOTALIZER", "offset": 68, "db_number": 2, "data_type": "dint" },
+    { "tag_name": "FINAL_JD1B_TOTALIZER", "offset": 72, "db_number": 2, "data_type": "dint" },
+    { "tag_name": "FINAL_JRD1B_TOTALIZER", "offset": 76, "db_number": 2, "data_type": "dint" },
+    { "tag_name": "FINAL_JR2B_TOTALIZER", "offset": 80, "db_number": 2, "data_type": "dint" },
+
+    { "tag_name": "FINAL_JR2A_TOTALIZER_SWAP", "offset": 84, "db_number": 2, "data_type": "real" },
+    { "tag_name": "FINAL_JRD1A_TOTALIZER_SWAP", "offset": 88, "db_number": 2, "data_type": "real" },
+    { "tag_name": "FINAL_JD1A_TOTALIZER_SWAP", "offset": 92, "db_number": 2, "data_type": "real" },
+    { "tag_name": "FINAL_JD1B_TOTALIZER_SWAP", "offset": 96, "db_number": 2, "data_type": "real" },
+    { "tag_name": "FINAL_JRD1B_TOTALIZER_SWAP", "offset": 100, "db_number": 2, "data_type": "real" },
+    { "tag_name": "FINAL_JR2B_TOTALIZER_SWAP", "offset": 104, "db_number": 2, "data_type": "real" },
+
+    { "tag_name": "JD1B_TOTALIZER_1", "offset": 108, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JD1B_TOTALIZER_2", "offset": 110, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JRD1B_TOTALIZER_1", "offset": 112, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JRD1B_TOTALIZER_2", "offset": 114, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JR2B_TOTALIZER_1", "offset": 116, "db_number": 2, "data_type": "int" },
+    { "tag_name": "JR2B_TOTALIZER_2", "offset": 118, "db_number": 2, "data_type": "int" }
+  ]
+},
+{
+  "name": "PLC6_SS7",
+  "ip": "10.81.110.22",
+  "rack": 0,
+  "slot": 1,
+  "enabled": true,
+  "tags": [
+    { "tag_name": "PL6_SS7_INC_1_KVAH", "offset": 0, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_1_KVARH", "offset": 4, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_1_KWH", "offset": 8, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_1_CURRENT", "offset": 12, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_1_VOLTAGE", "offset": 16, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_1_POWER_FACTOR", "offset": 20, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_1_THD_V1", "offset": 24, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_1_THD_V2", "offset": 28, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_1_THD_V3", "offset": 32, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_1_THD_I1", "offset": 36, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_1_THD_I2", "offset": 40, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_1_THD_I3", "offset": 44, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_INC_2_KVAH", "offset": 48, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_2_KVARH", "offset": 52, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_2_KWH", "offset": 56, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_2_CURRENT", "offset": 60, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_2_VOLTAGE", "offset": 64, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_2_POWER_FACTOR", "offset": 68, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_2_THD_V1", "offset": 72, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_2_THD_V2", "offset": 76, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_2_THD_V3", "offset": 80, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_2_THD_I1", "offset": 84, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_2_THD_I2", "offset": 88, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_INC_2_THD_I3", "offset": 92, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_KVAH", "offset": 96, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_KVARH", "offset": 100, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_KWH", "offset": 104, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_CURRENT", "offset": 108, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_VOLTAGE", "offset": 112, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_POWER_FACTOR", "offset": 116, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_THD_V1", "offset": 120, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_THD_V2", "offset": 124, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_THD_V3", "offset": 128, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_THD_I1", "offset": 132, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_THD_I2", "offset": 136, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SS6_TIE_FEEDER_THD_I3", "offset": 140, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_3_KWH", "offset": 144, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_3_CURRENT", "offset": 148, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_3_VOLTAGE", "offset": 152, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_3_POWER_FACTOR", "offset": 156, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_4_KWH", "offset": 160, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_4_CURRENT", "offset": 164, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_4_VOLTAGE", "offset": 168, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_4_POWER_FACTOR", "offset": 172, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_5_KWH", "offset": 176, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_5_CURRENT", "offset": 180, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_5_VOLTAGE", "offset": 184, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_SHIP_UNLOADER_5_POWER_FACTOR", "offset": 188, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_VFD_TRANSFORMER_1_KWH", "offset": 192, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_VFD_TRANSFORMER_1_CURRENT", "offset": 196, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_VFD_TRANSFORMER_1_VOLTAGE", "offset": 200, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_VFD_TRANSFORMER_1_POWER_FACTOR", "offset": 204, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_VFD_TRANSFORMER_2_KWH", "offset": 208, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_VFD_TRANSFORMER_2_CURRENT", "offset": 212, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_VFD_TRANSFORMER_2_VOLTAGE", "offset": 216, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_VFD_TRANSFORMER_2_POWER_FACTOR", "offset": 220, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_ER2_IC_OG_01_KWH", "offset": 224, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_ER2_IC_OG_01_CURRENT", "offset": 228, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_ER2_IC_OG_01_VOLTAGE", "offset": 232, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_ER2_IC_OG_01_POWER_FACTOR", "offset": 236, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_TRANSFORMER_7A_KWH", "offset": 240, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_TRANSFORMER_7A_CURRENT", "offset": 244, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_TRANSFORMER_7A_VOLTAGE", "offset": 248, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_TRANSFORMER_7A_POWER_FACTOR", "offset": 252, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_TRANSFORMER_7B_KWH", "offset": 256, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_TRANSFORMER_7B_CURRENT", "offset": 260, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_TRANSFORMER_7B_VOLTAGE", "offset": 264, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_TRANSFORMER_7B_POWER_FACTOR", "offset": 268, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_BERTH_3_RMU_KWH", "offset": 272, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_BERTH_3_RMU_CURRENT", "offset": 276, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_BERTH_3_RMU_VOLTAGE", "offset": 280, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_BERTH_3_RMU_POWER_FACTOR", "offset": 284, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_JR2A_DRIVE_STAR_KWH", "offset": 288, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2A_DRIVE_STAR_CURRENT", "offset": 292, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2A_DRIVE_STAR_VOLTAGE", "offset": 296, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2A_DRIVE_STAR_POWER_FACTOR", "offset": 300, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_JR2A_DRIVE_DELTA_KWH", "offset": 304, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2A_DRIVE_DELTA_CURRENT", "offset": 308, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2A_DRIVE_DELTA_VOLTAGE", "offset": 312, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2A_DRIVE_DELTA_POWER_FACTOR", "offset": 316, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_JR2B_DRIVE_STAR_KWH", "offset": 320, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2B_DRIVE_STAR_CURRENT", "offset": 324, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2B_DRIVE_STAR_VOLTAGE", "offset": 328, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2B_DRIVE_STAR_POWER_FACTOR", "offset": 332, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_JR2B_DRIVE_DELTA_KWH", "offset": 336, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2B_DRIVE_DELTA_CURRENT", "offset": 340, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2B_DRIVE_DELTA_VOLTAGE", "offset": 344, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR2B_DRIVE_DELTA_POWER_FACTOR", "offset": 348, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_JR3A_DRIVE_STAR_KWH", "offset": 352, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3A_DRIVE_STAR_CURRENT", "offset": 356, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3A_DRIVE_STAR_VOLTAGE", "offset": 360, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3A_DRIVE_STAR_POWER_FACTOR", "offset": 364, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_JR3A_DRIVE_DELTA_KWH", "offset": 368, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3A_DRIVE_DELTA_CURRENT", "offset": 372, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3A_DRIVE_DELTA_VOLTAGE", "offset": 376, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3A_DRIVE_DELTA_POWER_FACTOR", "offset": 380, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_JR3B_DRIVE_STAR_KWH", "offset": 384, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3B_DRIVE_STAR_CURRENT", "offset": 388, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3B_DRIVE_STAR_VOLTAGE", "offset": 392, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3B_DRIVE_STAR_POWER_FACTOR", "offset": 396, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_JR3B_DRIVE_DELTA_KWH", "offset": 400, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3B_DRIVE_DELTA_CURRENT", "offset": 404, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3B_DRIVE_DELTA_VOLTAGE", "offset": 408, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_JR3B_DRIVE_DELTA_POWER_FACTOR", "offset": 412, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_KVAH", "offset": 416, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_KVARH", "offset": 420, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_KWH", "offset": 424, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_CURRENT", "offset": 428, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_VOLTAGE", "offset": 432, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_POWER_FACTOR", "offset": 436, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_THD_V1", "offset": 440, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_THD_V2", "offset": 444, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_THD_V3", "offset": 448, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_THD_I1", "offset": 452, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_THD_I2", "offset": 456, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_1_THD_I3", "offset": 460, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_KVAH", "offset": 464, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_KVARH", "offset": 468, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_KWH", "offset": 472, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_CURRENT", "offset": 476, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_VOLTAGE", "offset": 480, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_POWER_FACTOR", "offset": 484, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_THD_V1", "offset": 488, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_THD_V2", "offset": 492, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_THD_V3", "offset": 496, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_THD_I1", "offset": 500, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_THD_I2", "offset": 504, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_INC_2_THD_I3", "offset": 508, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_PCC_7_MLDB_KWH", "offset": 512, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_MLDB_CURRENT", "offset": 516, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_MLDB_VOLTAGE", "offset": 520, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_MLDB_POWER_FACTOR", "offset": 524, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_PCC_7_ACDB_KWH", "offset": 528, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_ACDB_CURRENT", "offset": 532, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_ACDB_VOLTAGE", "offset": 536, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_ACDB_POWER_FACTOR", "offset": 540, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_PCC_7_APFC_2_KWH", "offset": 544, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_APFC_2_CURRENT", "offset": 548, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_APFC_2_VOLTAGE", "offset": 552, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_APFC_2_POWER_FACTOR", "offset": 556, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_PCC_7_APFC_1_KWH", "offset": 560, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_APFC_1_CURRENT", "offset": 564, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_APFC_1_VOLTAGE", "offset": 568, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_APFC_1_POWER_FACTOR", "offset": 572, "db_number": 8, "data_type": "real" },
+
+    { "tag_name": "PL6_SS7_PCC_7_AT_SS7_PANEL_KWH", "offset": 576, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_AT_SS7_PANEL_CURRENT", "offset": 580, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_AT_SS7_PANEL_VOLTAGE", "offset": 584, "db_number": 8, "data_type": "real" },
+    { "tag_name": "PL6_SS7_PCC_7_AT_SS7_PANEL_POWER_FACTOR", "offset": 588, "db_number": 8, "data_type": "real" }
+  ]
+},
+
+{
+  "name": "ROCKWELL_2",
+  "ip": "10.81.110.26",
+  "rack": 0,
+  "slot": 1,
+  "enabled": true,
+  "tags": [
+    { "tag_name": "UNUSED", "offset": 0, "db_number": 4, "data_type": "int" },
+    { "tag_name": "R2A_TPH", "offset": 2, "db_number": 4, "data_type": "int" },
+    { "tag_name": "R1_CONVEYOR_RUN", "offset": 4, "db_number": 4, "data_type": "int" },
+    { "tag_name": "R2A_CONVEYOR_RUN", "offset": 6, "db_number": 4, "data_type": "int" },
+    { "tag_name": "R3A_PRIMARY_RUN", "offset": 8, "db_number": 4, "data_type": "int" },
+    { "tag_name": "R3A_SECONDARY_RUN", "offset": 10, "db_number": 4, "data_type": "int" },
+    { "tag_name": "R4A_FORWARD_RUN", "offset": 12, "db_number": 4, "data_type": "int" },
+    { "tag_name": "R4A_REVERSE_RUN", "offset": 14, "db_number": 4, "data_type": "int" },
+    { "tag_name": "RD1_PRIMARY_RUN", "offset": 16, "db_number": 4, "data_type": "int" },
+    { "tag_name": "RD1_SECONDARY_RUN", "offset": 18, "db_number": 4, "data_type": "int" },
+    { "tag_name": "RD2_PRIMARY_RUN", "offset": 20, "db_number": 4, "data_type": "int" },
+    { "tag_name": "RD2_SECONDARY_RUN", "offset": 22, "db_number": 4, "data_type": "int" },
+    { "tag_name": "RD3_PRIMARY_RUN", "offset": 24, "db_number": 4, "data_type": "int" },
+    { "tag_name": "RD3_SECONDARY_RUN", "offset": 26, "db_number": 4, "data_type": "int" },
+    { "tag_name": "D3_CONVEYOR_RUN", "offset": 28, "db_number": 4, "data_type": "int" },
+    { "tag_name": "D4_CONVEYOR_RUN", "offset": 30, "db_number": 4, "data_type": "int" },
+    { "tag_name": "D5_CONVEYOR_RUN", "offset": 32, "db_number": 4, "data_type": "int" },
+    { "tag_name": "VIBRO_FEEDER_1_RUN", "offset": 34, "db_number": 4, "data_type": "int" },
+    { "tag_name": "VIBRO_FEEDER_2_RUN", "offset": 36, "db_number": 4, "data_type": "int" },
+    { "tag_name": "EFC1_CONVEYOR_RUN", "offset": 38, "db_number": 4, "data_type": "int" },
+    { "tag_name": "EFC2_CONVEYOR_RUN", "offset": 40, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_1_3_STARTING", "offset": 42, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_1_3_STARTED", "offset": 44, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_1_3_STOPPED", "offset": 46, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_1_6_STARTING", "offset": 48, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_1_6_STARTED", "offset": 50, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_1_6_STOPPED", "offset": 52, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_1_7_STARTING", "offset": 54, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_1_7_STARTED", "offset": 56, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_1_7_STOPPED", "offset": 58, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_2_1_STARTING", "offset": 60, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_2_1_STARTED", "offset": 62, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_2_1_STOPPED", "offset": 64, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_2_2_STARTING", "offset": 66, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_2_2_STARTED", "offset": 68, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_2_2_STOPPED", "offset": 70, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_2_3_STARTING", "offset": 72, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_2_3_STARTED", "offset": 74, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_2_3_STOPPED", "offset": 76, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_3_3_STARTING", "offset": 78, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_3_3_STARTED", "offset": 80, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_3_3_STOPPED", "offset": 82, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_5_1_STARTING", "offset": 84, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_5_1_STARTED", "offset": 86, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_5_1_STOPPED", "offset": 88, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_5_2_STARTING", "offset": 90, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_5_2_STARTED", "offset": 92, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_5_2_STOPPED", "offset": 94, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_5_3_STARTING", "offset": 96, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_5_3_STARTED", "offset": 98, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_5_3_STOPPED", "offset": 100, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_6_1_STARTING", "offset": 102, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_6_1_STARTED", "offset": 104, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_6_1_STOPPED", "offset": 106, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "PATH_EFC_STARTING", "offset": 108, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_EFC_STARTED", "offset": 110, "db_number": 4, "data_type": "int" },
+    { "tag_name": "PATH_EFC_STOPPED", "offset": 112, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "D5_TPH", "offset": 114, "db_number": 4, "data_type": "int" },
+    { "tag_name": "SR1_TPH", "offset": 116, "db_number": 4, "data_type": "int" },
+    { "tag_name": "SR2_TPH", "offset": 118, "db_number": 4, "data_type": "int" },
+    { "tag_name": "SR3_TPH", "offset": 120, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "R2_TOTALIZER", "offset": 122, "db_number": 4, "data_type": "int" },
+    { "tag_name": "R2_TOTALIZER_2", "offset": 124, "db_number": 4, "data_type": "int" },
+    { "tag_name": "D5_TOTALIZER", "offset": 126, "db_number": 4, "data_type": "int" },
+    { "tag_name": "D5_TOTALIZER_2", "offset": 128, "db_number": 4, "data_type": "int" },
+
+    { "tag_name": "FINAL_R2_TOTALIZER", "offset": 142, "db_number": 4, "data_type": "dint" },
+    { "tag_name": "FINAL_D5_TOTALIZER", "offset": 146, "db_number": 4, "data_type": "dint" },
+    { "tag_name": "FINAL_SR1_TOTALIZER", "offset": 150, "db_number": 4, "data_type": "dint" },
+    { "tag_name": "FINAL_SR2_TOTALIZER", "offset": 154, "db_number": 4, "data_type": "dint" },
+    { "tag_name": "FINAL_SR3_TOTALIZER", "offset": 158, "db_number": 4, "data_type": "dint" },
+
+    { "tag_name": "FINAL_DATA", "offset": 170, "db_number": 4, "data_type": "real" },
+    { "tag_name": "ROCKWELL_DATA_99", "offset": 210, "db_number": 4, "data_type": "real" }
+  ]
+}
+,
+
+    {
+      "name": "ROCKWELL",
+      "ip": "10.81.110.26",
+      "rack": 0,
+      "slot": 1,
+      "enabled": true,
+      "tags": [
+        {
+          "tag_name": "HT_R3_1_CONVEYOR_CURRENT",
+          "offset": 0,
+          "db_number": 18,
+          "data_type": "int"
+        },
+        {
+          "tag_name": "HT_R3_2_CONVEYOR_CURRENT",
+          "offset": 2,
+          "db_number": 18,
+          "data_type": "int"
+        },
+        {
+          "tag_name": "RD1_PRIMARY_CONVEYOR_CURRENT",
+          "offset": 4,
+          "db_number": 18,
+          "data_type": "int"
+        },
+        {
+          "tag_name": "RD1_SECONDARY_CONVEYOR_CURRENT",
+          "offset": 6,
+          "db_number": 18,
+          "data_type": "int"
+        },
+        {
+          "tag_name": "RD2_PRIMARY_CONVEYOR_CURRENT",
+          "offset": 8,
+          "db_number": 18,
+          "data_type": "int"
+        },
+        {
+          "tag_name": "RD2_SECONDARY_CONVEYOR_CURRENT",
+          "offset": 10,
+          "db_number": 18,
+          "data_type": "int"
+        },
+        {
+          "tag_name": "RD3_PRIMARY_CONVEYOR_CURRENT",
+          "offset": 12,
+          "db_number": 18,
+          "data_type": "int"
+        },
+        {
+          "tag_name": "RD3_SECONDARY_CONVEYOR_CURRENT",
+          "offset": 14,
+          "db_number": 18,
+          "data_type": "int"
+        },
+        {
+          "tag_name": "HT_R3_1_CONVEYOR_CURRENT_REAL",
+          "offset": 0,
+          "db_number": 15,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "HT_R3_2_CONVEYOR_CURRENT_REAL",
+          "offset": 4,
+          "db_number": 15,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "RD1_PRIMARY_CONVEYOR_CURRENT_REAL",
+          "offset": 0,
+          "db_number": 19,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "RD1_SECONDARY_CONVEYOR_CURRENT_REAL",
+          "offset": 4,
+          "db_number": 19,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "RD2_PRIMARY_CONVEYOR_CURRENT_REAL",
+          "offset": 8,
+          "db_number": 19,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "RD2_SECONDARY_CONVEYOR_CURRENT_REAL",
+          "offset": 12,
+          "db_number": 19,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "RD3_PRIMARY_CONVEYOR_CURRENT_REAL",
+          "offset": 16,
+          "db_number": 19,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "RD3_SECONDARY_CONVEYOR_CURRENT_REAL",
+          "offset": 20,
+          "db_number": 19,
+          "data_type": "real"
+        }
+      ]
+    },
+    {
+      "name": "PLC4_SS5",
+      "ip": "10.81.110.20",
+      "rack": 0,
+      "slot": 1,
+      "enabled": true,
+      "tags": [
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_KVAH",
+          "offset": 0,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_KVARH",
+          "offset": 4,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_KWH",
+          "offset": 8,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_CURRENT",
+          "offset": 12,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_VOLTAGE",
+          "offset": 16,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_POWER_FACTOR",
+          "offset": 20,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_THD_V1",
+          "offset": 24,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_THD_V2",
+          "offset": 28,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_THD_V3",
+          "offset": 32,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_THD_I1",
+          "offset": 36,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_THD_I2",
+          "offset": 40,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_HT_PANEL_INC_THD_I3",
+          "offset": 44,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_KVAH",
+          "offset": 48,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_KVARH",
+          "offset": 52,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_KWH",
+          "offset": 56,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_CURRENT",
+          "offset": 60,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_VOLTAGE",
+          "offset": 64,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_POWER_FACTOR",
+          "offset": 68,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_THD_V1",
+          "offset": 72,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_THD_V2",
+          "offset": 76,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_THD_V3",
+          "offset": 80,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_THD_I1",
+          "offset": 84,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_THD_I2",
+          "offset": 88,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_INC_THD_I3",
+          "offset": 92,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_MLDB_KWH",
+          "offset": 96,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_MLDB_CURRENT",
+          "offset": 100,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_MLDB_VOLTAGE",
+          "offset": 104,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC4_SS5_PCC5_MLDB_POWER_FACTOR",
+          "offset": 108,
+          "db_number": 10,
+          "data_type": "real"
+        }
+      ]
+    },
+    {
+      "name": "SS3_SS4",
+      "ip": "10.81.110.19",
+      "rack": 0,
+      "slot": 1,
+      "enabled": true,
+      "tags": [
+        {
+          "tag_name": "SS3_INC_1_KVAH",
+          "offset": 0,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_1_KVARH",
+          "offset": 4,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_1_KWH",
+          "offset": 8,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_1_CURRENT",
+          "offset": 12,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_1_VOLTAGE",
+          "offset": 16,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_1_POWER_FACTOR",
+          "offset": 20,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_1_THD_V1",
+          "offset": 24,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_1_THD_V2",
+          "offset": 28,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_1_THD_V3",
+          "offset": 32,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_1_THD_I1",
+          "offset": 36,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_1_THD_I2",
+          "offset": 40,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_1_THD_I3",
+          "offset": 44,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_KVAH",
+          "offset": 48,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_KVARH",
+          "offset": 52,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_KWH",
+          "offset": 56,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_CURRENT",
+          "offset": 60,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_VOLTAGE",
+          "offset": 64,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_POWER_FACTOR",
+          "offset": 68,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_THD_V1",
+          "offset": 72,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_THD_V2",
+          "offset": 76,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_THD_V3",
+          "offset": 80,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_THD_I1",
+          "offset": 84,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_THD_I2",
+          "offset": 88,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INC_2_THD_I3",
+          "offset": 92,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_RD1_1_CONVEYOR_KWH",
+          "offset": 96,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_RD1_1_CONVEYOR_CURRENT",
+          "offset": 100,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_RD1_2_CONVEYOR_KWH",
+          "offset": 104,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_RD1_2_CONVEYOR_CURRENT",
+          "offset": 108,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_D4_CONVEYOR_KWH",
+          "offset": 112,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_D4_CONVEYOR_CURRENT",
+          "offset": 116,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_D3_CONVEYOR_KWH",
+          "offset": 120,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_D3_CONVEYOR_CURRENT",
+          "offset": 124,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_RD2_1_CONVEYOR_KWH",
+          "offset": 128,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_RD2_1_CONVEYOR_CURRENT",
+          "offset": 132,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_RD2_2_CONVEYOR_KWH",
+          "offset": 136,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_RD2_2_CONVEYOR_CURRENT",
+          "offset": 140,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_TRANSFORMER_03_KWH",
+          "offset": 144,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_TRANSFORMER_03_CURRENT",
+          "offset": 148,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_SS04_IC_01_KWH",
+          "offset": 152,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_SS04_IC_01_CURRENT",
+          "offset": 156,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_SS04_IC_01_VOLTAGE",
+          "offset": 160,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_SS04_IC_01_POWER_FACTOR",
+          "offset": 164,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_CG2_CSS_KWH",
+          "offset": 168,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_CG2_CSS_CURRENT",
+          "offset": 172,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_CG2_CSS_VOLTAGE",
+          "offset": 176,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_CG2_CSS_POWER_FACTOR",
+          "offset": 180,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_KVAH",
+          "offset": 184,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_KVARH",
+          "offset": 188,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_KWH",
+          "offset": 192,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_CURRENT",
+          "offset": 196,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_VOLTAGE",
+          "offset": 200,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_POWER_FACTOR",
+          "offset": 204,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_THD_V1",
+          "offset": 208,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_THD_V2",
+          "offset": 212,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_THD_V3",
+          "offset": 216,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_THD_I1",
+          "offset": 220,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_THD_I2",
+          "offset": 224,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_INCOMER_THD_I3",
+          "offset": 228,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_MLDB_KWH",
+          "offset": 232,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_MLDB_CURRENT",
+          "offset": 236,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_DSS_PUMP_HOUSE_KWH",
+          "offset": 240,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_DSS_PUMP_HOUSE_CURRENT",
+          "offset": 244,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_DSS_PUMP_HOUSE_VOLTAGE",
+          "offset": 248,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_DSS_PUMP_HOUSE_POWER_FACTOR",
+          "offset": 252,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_D5_Conveyor_KWH",
+          "offset": 256,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_D5_Conveyor_CURRENT",
+          "offset": 260,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_KVAH",
+          "offset": 264,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_KVARH",
+          "offset": 268,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_KWH",
+          "offset": 272,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_CURRENT",
+          "offset": 276,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_VOLTAGE",
+          "offset": 280,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_POWER_FACTOR",
+          "offset": 284,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_THD_V1",
+          "offset": 288,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_THD_V2",
+          "offset": 292,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_THD_V3",
+          "offset": 296,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_THD_I1",
+          "offset": 300,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_THD_I2",
+          "offset": 304,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_1_THD_I3",
+          "offset": 308,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_KVAH",
+          "offset": 312,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_KVARH",
+          "offset": 316,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_KWH",
+          "offset": 320,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_CURRENT",
+          "offset": 324,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_VOLTAGE",
+          "offset": 328,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_POWER_FACTOR",
+          "offset": 332,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_THD_V1",
+          "offset": 336,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_THD_V2",
+          "offset": 340,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_THD_V3",
+          "offset": 344,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_THD_I1",
+          "offset": 348,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_THD_I2",
+          "offset": 352,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_2_THD_I3",
+          "offset": 356,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_SCR_03_KWH",
+          "offset": 360,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_SCR_03_CURRENT",
+          "offset": 364,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_SCR_03_VOLTAGE",
+          "offset": 368,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_SCR_03_POWER_FACTOR",
+          "offset": 372,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_RD3_1_CONVEYOR_KWH",
+          "offset": 376,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_RD3_1_CONVEYOR_CURRENT",
+          "offset": 380,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_RD3_1_CONVEYOR_VOLTAGE",
+          "offset": 384,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_RD3_1_CONVEYOR_POWER_FACTOR",
+          "offset": 388,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_RD3_2_CONVEYOR_KWH",
+          "offset": 392,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_RD3_2_CONVEYOR_CURRENT",
+          "offset": 396,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_RD3_2_CONVEYOR_VOLTAGE",
+          "offset": 400,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_RD3_2_CONVEYOR_POWER_FACTOR",
+          "offset": 404,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_TRANSFORMER_04_800KVA_KWH",
+          "offset": 408,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_TRANSFORMER_04_800KVA_CURRENT",
+          "offset": 412,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_TRANSFORMER_04_800KVA_VOLTAGE",
+          "offset": 416,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_TRANSFORMER_04_800KVA_POWER_FACTOR",
+          "offset": 420,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC_02_KWH",
+          "offset": 424,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC_02_CURRENT",
+          "offset": 428,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC_02_VOLTAGE",
+          "offset": 432,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC_02_POWER_FACTOR",
+          "offset": 436,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_SS02_IC_01_KWH",
+          "offset": 440,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_SS02_IC_01_CURRENT",
+          "offset": 444,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_SS02_IC_01_VOLTAGE",
+          "offset": 448,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_SS02_IC_01_POWER_FACTOR",
+          "offset": 452,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_KVAH",
+          "offset": 456,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_KVARH",
+          "offset": 460,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_KWH",
+          "offset": 464,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_CURRENT",
+          "offset": 468,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_VOLTAGE",
+          "offset": 472,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_POWER_FACTOR",
+          "offset": 476,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_THD_V",
+          "offset": 480,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_INC_THD_I",
+          "offset": 484,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_MLDB_KWH",
+          "offset": 488,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_MLDB_CURRENT",
+          "offset": 492,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_MLDB_VOLTAGE",
+          "offset": 496,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_MLDB_POWER_FACTOR",
+          "offset": 500,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_MHS_1_DSS_PUMP_HOUSE_2_KWH",
+          "offset": 504,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_MHS_1_DSS_PUMP_HOUSE_2_CURRENT",
+          "offset": 508,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_MHS_1_DSS_PUMP_HOUSE_2_VOLTAGE",
+          "offset": 512,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_MHS_1_DSS_PUMP_HOUSE_2_POWER_FACTOR",
+          "offset": 516,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_ACDB_3_KWH",
+          "offset": 520,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_ACDB_3_CURRENT",
+          "offset": 524,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_ACDB_3_VOLTAGE",
+          "offset": 528,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_ACDB_3_POWER_FACTOR",
+          "offset": 532,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC01_KWH",
+          "offset": 536,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC01_CURRENT",
+          "offset": 540,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC01_VOLTAGE",
+          "offset": 544,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC01_POWER_FACTOR",
+          "offset": 548,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC1_2_KWH",
+          "offset": 552,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC1_2_CURRENT",
+          "offset": 556,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC1_2_VOLTAGE",
+          "offset": 560,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_EFC1_2_POWER_FACTOR",
+          "offset": 564,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_New_Work_Shop_KWH",
+          "offset": 568,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_New_Work_Shop_CURRENT",
+          "offset": 572,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_New_Work_Shop_VOLTAGE",
+          "offset": 576,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_New_Work_Shop_POWER_FACTOR",
+          "offset": 580,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_D5_Conveyor_VOLTAGE",
+          "offset": 584,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS3_D5_Conveyor_POWERFACTOR",
+          "offset": 588,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_FFS_PUMP_HOUSE_KWH",
+          "offset": 592,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_FFS_PUMP_HOUSE_CURRENT",
+          "offset": 596,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_FFS_PUMP_HOUSE_VOLTAGE",
+          "offset": 600,
+          "db_number": 9,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "SS4_FFS_PUMP_HOUSE_POWER_FACTOR",
+          "offset": 604,
+          "db_number": 9,
+          "data_type": "real"
+        }
+      ]
+    },
+    {
+      "name": "PLC5_SS6_ER1C",
+      "ip": "10.81.110.21",
+      "rack": 0,
+      "slot": 1,
+      "enabled": true,
+      "tags": [
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_1_KVAH",
+          "offset": 0,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_1_KVARH",
+          "offset": 4,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_1_KWH",
+          "offset": 8,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_1_CURRENT",
+          "offset": 12,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_1_VOLTAGE",
+          "offset": 16,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_1_POWER_FACTOR",
+          "offset": 20,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_2_KVAH",
+          "offset": 24,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_2_KVARH",
+          "offset": 28,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_2_KWH",
+          "offset": 32,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_2_CURRENT",
+          "offset": 36,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_2_VOLTAGE",
+          "offset": 40,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_IC_2_POWER_FACTOR",
+          "offset": 44,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_SS7_TIE_KVAH",
+          "offset": 48,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_SS7_TIE_KVARH",
+          "offset": 52,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_SS7_TIE_KWH",
+          "offset": 56,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_SS7_TIE_CURRENT",
+          "offset": 60,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_SS7_TIE_VOLTAGE",
+          "offset": 64,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_HT_SS7_TIE_POWER_FACTOR",
+          "offset": 68,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1A_IC_OG_01_KWH",
+          "offset": 72,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1A_IC_OG_01_CURRENT",
+          "offset": 76,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1A_IC_OG_01_VOLTAGE",
+          "offset": 80,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1A_IC_OG_01_POWER_FACTOR",
+          "offset": 84,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1A_IC_OG_02_KWH",
+          "offset": 88,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1A_IC_OG_02_CURRENT",
+          "offset": 92,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1A_IC_OG_02_VOLTAGE",
+          "offset": 96,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1A_IC_OG_02_POWER_FACTOR",
+          "offset": 100,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_01_KWH",
+          "offset": 104,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_01_CURRENT",
+          "offset": 108,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_01_VOLTAGE",
+          "offset": 112,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_01_POWER_FACTOR",
+          "offset": 116,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_02_KWH",
+          "offset": 120,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_02_CURRENT",
+          "offset": 124,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_02_VOLTAGE",
+          "offset": 128,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_02_POWER_FACTOR",
+          "offset": 132,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_03_KWH",
+          "offset": 136,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_03_CURRENT",
+          "offset": 140,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_03_VOLTAGE",
+          "offset": 144,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_03_POWER_FACTOR",
+          "offset": 148,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_04_KWH",
+          "offset": 152,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_04_CURRENT",
+          "offset": 156,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_04_VOLTAGE",
+          "offset": 160,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1B_IC_OG_04_POWER_FACTOR",
+          "offset": 164,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JSR1A_KWH",
+          "offset": 168,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JSR1A_CURRENT",
+          "offset": 172,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JSR1A_VOLTAGE",
+          "offset": 176,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JSR1A_POWER_FACTOR",
+          "offset": 180,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JSR1B_KWH",
+          "offset": 184,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JSR1B_CURRENT",
+          "offset": 188,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JSR1B_VOLTAGE",
+          "offset": 192,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JSR1B_POWER_FACTOR",
+          "offset": 196,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JRE1A_KWH",
+          "offset": 200,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JRE1A_CURRENT",
+          "offset": 204,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JRE1A_VOLTAGE",
+          "offset": 208,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JRE1A_POWER_FACTOR",
+          "offset": 212,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JRE1B_KWH",
+          "offset": 216,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JRE1B_CURRENT",
+          "offset": 220,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JRE1B_VOLTAGE",
+          "offset": 224,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_JRE1B_POWER_FACTOR",
+          "offset": 228,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_TRF_6A_KWH",
+          "offset": 232,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_TRF_6A_CURRENT",
+          "offset": 236,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_TRF_6A_VOLTAGE",
+          "offset": 240,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_TRF_6A_POWER_FACTOR",
+          "offset": 244,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_TRF_6B_KWH",
+          "offset": 248,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_TRF_6B_CURRENT",
+          "offset": 252,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_TRF_6B_VOLTAGE",
+          "offset": 256,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_TRF_6B_POWER_FACTOR",
+          "offset": 260,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_1_KVAH",
+          "offset": 264,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_1_KVARH",
+          "offset": 268,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_1_KWH",
+          "offset": 272,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_1_CURRENT",
+          "offset": 276,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_1_VOLTAGE",
+          "offset": 280,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_1_POWER_FACTOR",
+          "offset": 284,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_2_KVAH",
+          "offset": 288,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_2_KVARH",
+          "offset": 292,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_2_KWH",
+          "offset": 296,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_2_CURRENT",
+          "offset": 300,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_2_VOLTAGE",
+          "offset": 304,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_IC_2_POWER_FACTOR",
+          "offset": 308,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_DSS_PH_KWH",
+          "offset": 312,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_DSS_PH_CURRENT",
+          "offset": 316,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_DSS_PH_VOLTAGE",
+          "offset": 320,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_DSS_PH_POWER_FACTOR",
+          "offset": 324,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_FFS_PH_KWH",
+          "offset": 328,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_FFS_PH_CURRENT",
+          "offset": 332,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_FFS_PH_VOLTAGE",
+          "offset": 336,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_FFS_PH_POWER_FACTOR",
+          "offset": 340,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_MLDB_KWH",
+          "offset": 344,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_MLDB_CURRENT",
+          "offset": 348,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_MLDB_VOLTAGE",
+          "offset": 352,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_MLDB_POWER_FACTOR",
+          "offset": 356,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1C_ACDB_KWH",
+          "offset": 360,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1C_ACDB_CURRENT",
+          "offset": 364,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1C_ACDB_VOLTAGE",
+          "offset": 368,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ER1C_ACDB_POWER_FACTOR",
+          "offset": 372,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_BL_05_KWH",
+          "offset": 376,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_BL_05_CURRENT",
+          "offset": 380,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_BL_05_VOLTAGE",
+          "offset": 384,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_BL_05_POWER_FACTOR",
+          "offset": 388,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_BL_06_KWH",
+          "offset": 392,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_BL_06_CURRENT",
+          "offset": 396,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_BL_06_VOLTAGE",
+          "offset": 400,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_BL_06_POWER_FACTOR",
+          "offset": 404,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_8FA_C2_KWH",
+          "offset": 408,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_8FA_C2_CURRENT",
+          "offset": 412,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_8FA_C2_VOLTAGE",
+          "offset": 416,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_8FA_C2_POWER_FACTOR",
+          "offset": 420,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_8FB_SEA_WP_KWH",
+          "offset": 424,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_8FB_SEA_WP_CURRENT",
+          "offset": 428,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_8FB_SEA_WP_VOLTAGE",
+          "offset": 432,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_8FB_SEA_WP_POWER_FACTOR",
+          "offset": 436,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_1FA_C1_KWH",
+          "offset": 440,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_1FA_C1_CURRENT",
+          "offset": 444,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_1FA_C1_VOLTAGE",
+          "offset": 448,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_1FA_C1_POWER_FACTOR",
+          "offset": 452,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_SP_OG_F1_KWH",
+          "offset": 456,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_SP_OG_F1_CURRENT",
+          "offset": 460,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_SP_OG_F1_VOLTAGE",
+          "offset": 464,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_PCC_6_SP_OG_F1_POWER_FACTOR",
+          "offset": 468,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC1_KVAH",
+          "offset": 472,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC1_KVARH",
+          "offset": 476,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC1_KWH",
+          "offset": 480,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC1_CURRENT",
+          "offset": 484,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC1_VOLTAGE",
+          "offset": 488,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC1_POWER_FACTOR",
+          "offset": 492,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC2_KVAH",
+          "offset": 496,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC2_KVARH",
+          "offset": 500,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC2_KWH",
+          "offset": 504,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC2_CURRENT",
+          "offset": 508,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC2_VOLTAGE",
+          "offset": 512,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_IC2_POWER_FACTOR",
+          "offset": 516,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD4A_KWH",
+          "offset": 520,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD4A_CURRENT",
+          "offset": 524,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD4A_VOLTAGE",
+          "offset": 528,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD4A_POWER_FACTOR",
+          "offset": 532,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD4B_KWH",
+          "offset": 536,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD4B_CURRENT",
+          "offset": 540,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD4B_VOLTAGE",
+          "offset": 544,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD4B_POWER_FACTOR",
+          "offset": 548,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD5E_KWH",
+          "offset": 552,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD5E_CURRENT",
+          "offset": 556,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD5E_VOLTAGE",
+          "offset": 560,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD5E_POWER_FACTOR",
+          "offset": 564,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD5F_KWH",
+          "offset": 568,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD5F_CURRENT",
+          "offset": 572,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD5F_VOLTAGE",
+          "offset": 576,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_JD5F_POWER_FACTOR",
+          "offset": 580,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_VIB_FDR_KWH",
+          "offset": 584,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_VIB_FDR_CURRENT",
+          "offset": 588,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_VIB_FDR_VOLTAGE",
+          "offset": 592,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_VIB_FDR_POWER_FACTOR",
+          "offset": 596,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_SPR_DR1_KWH",
+          "offset": 600,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_SPR_DR1_CURRENT",
+          "offset": 604,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_SPR_DR1_VOLTAGE",
+          "offset": 608,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_SPR_DR1_POWER_FACTOR",
+          "offset": 612,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_SPR_DR2_KWH",
+          "offset": 616,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_SPR_DR2_CURRENT",
+          "offset": 620,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_SPR_DR2_VOLTAGE",
+          "offset": 624,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_ER1C_DRIVE_PANEL_SPR_DR2_POWER_FACTOR",
+          "offset": 628,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ACDB_KWH",
+          "offset": 632,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ACDB_CURRENT",
+          "offset": 636,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ACDB_VOLTAGE",
+          "offset": 640,
+          "db_number": 16,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC_5_SS6_ACDB_POWER_FACTOR",
+          "offset": 644,
+          "db_number": 16,
+          "data_type": "real"
+        }
+      ]
+    },
+    {
+      "name": "PLC7_ER1A_ER1B",
+      "ip": "10.81.110.23",
+      "rack": 0,
+      "slot": 1,
+      "enabled": true,
+      "tags": [
+        {
+          "tag_name": "PLC7_ER1A_IC1_KVAH",
+          "offset": 0,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC1_KVARH",
+          "offset": 4,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC1_KWH",
+          "offset": 8,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC1_CURRENT",
+          "offset": 12,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC1_VOLTAGE",
+          "offset": 16,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC1_POWER_FACTOR",
+          "offset": 20,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC1_THD_V1",
+          "offset": 24,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC1_THDV2",
+          "offset": 28,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC1_THD_V3",
+          "offset": 32,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC1_THD_I1",
+          "offset": 36,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC1_THD_I2",
+          "offset": 40,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC1_THD_I3",
+          "offset": 44,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_KVAH",
+          "offset": 48,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_KVARH",
+          "offset": 52,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_KWH",
+          "offset": 56,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_CURRENT",
+          "offset": 60,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_VOLTAGE",
+          "offset": 64,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_POWER_FACTOR",
+          "offset": 68,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_THD_V1",
+          "offset": 72,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_THDV2",
+          "offset": 76,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_THD_V3",
+          "offset": 80,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_THD_I1",
+          "offset": 84,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_THD_I2",
+          "offset": 88,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ER1A_IC2_THD_I3",
+          "offset": 92,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_ER1A_KWH",
+          "offset": 96,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_ER1A_CURRENT",
+          "offset": 100,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_ER1A_VOLTAGE",
+          "offset": 104,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_ER1A_POWER_FACTOR",
+          "offset": 108,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_ER1B_KWH",
+          "offset": 112,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_ER1B_CURRENT",
+          "offset": 116,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_ER1B_VOLTAGE",
+          "offset": 120,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_ER1B_POWER_FACTOR",
+          "offset": 124,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_CAP_01_KWH",
+          "offset": 128,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_CAP_01_CURRENT",
+          "offset": 132,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_CAP_01_VOLTAGE",
+          "offset": 136,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_CAP_01_POWER_FACTOR",
+          "offset": 140,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_CAP_02_KWH",
+          "offset": 144,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_CAP_02_CURRENT",
+          "offset": 148,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_CAP_02_VOLTAGE",
+          "offset": 152,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_CAP_02_POWER_FACTOR",
+          "offset": 156,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_01_KWH",
+          "offset": 160,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_01_CURRENT",
+          "offset": 164,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_01_VOLTAGE",
+          "offset": 168,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_01_POWER_FACTOR",
+          "offset": 172,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_02_KWH",
+          "offset": 176,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_02_CURRENT",
+          "offset": 180,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_02_VOLTAGE",
+          "offset": 184,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_02_POWER_FACTOR",
+          "offset": 188,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_03_KWH",
+          "offset": 192,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_03_CURRENT",
+          "offset": 196,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_03_VOLTAGE",
+          "offset": 200,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_03_POWER_FACTOR",
+          "offset": 204,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_04_KWH",
+          "offset": 208,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_04_CURRENT",
+          "offset": 212,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_04_VOLTAGE",
+          "offset": 216,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_BL_04_POWER_FACTOR",
+          "offset": 220,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5A_KWH",
+          "offset": 224,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5A_CURRENT",
+          "offset": 228,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5A_VOLTAGE",
+          "offset": 232,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5A_POWER_FACTOR",
+          "offset": 236,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5B_KWH",
+          "offset": 240,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5B_CURRENT",
+          "offset": 244,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5B_VOLTAGE",
+          "offset": 248,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5B_POWER_FACTOR",
+          "offset": 252,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD2A_KWH",
+          "offset": 256,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD2A_CURRENT",
+          "offset": 260,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD2A_VOLTAGE",
+          "offset": 264,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD2A_POWER_FACTOR",
+          "offset": 268,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD2B_KWH",
+          "offset": 272,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD2B_CURRENT",
+          "offset": 276,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD2B_VOLTAGE",
+          "offset": 280,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD2B_POWER_FACTOR",
+          "offset": 284,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_KVAH",
+          "offset": 288,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_KVARH",
+          "offset": 292,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_KWH",
+          "offset": 296,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_CURRENT",
+          "offset": 300,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_VOLTAGE",
+          "offset": 304,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_POWER_FACTOR",
+          "offset": 308,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_THD_V1",
+          "offset": 312,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_THD_V2",
+          "offset": 316,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_THD_V3",
+          "offset": 320,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_THD_I1",
+          "offset": 324,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_THD_I2",
+          "offset": 328,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_STAR_THD_I3",
+          "offset": 332,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_KVAH",
+          "offset": 336,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_KVARH",
+          "offset": 340,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_KWH",
+          "offset": 344,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_CURRENT",
+          "offset": 348,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_VOLTAGE",
+          "offset": 352,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_POWER_FACTOR",
+          "offset": 356,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_THD_V1",
+          "offset": 360,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_THD_V2",
+          "offset": 364,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_THD_V3",
+          "offset": 368,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_THD_I1",
+          "offset": 372,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_THD_I2",
+          "offset": 376,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A1_DELTA_THD_I3",
+          "offset": 380,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_KVAH",
+          "offset": 384,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_KVARH",
+          "offset": 388,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_KWH",
+          "offset": 392,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_CURRENT",
+          "offset": 396,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_VOLTAGE",
+          "offset": 400,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_POWER_FACTOR",
+          "offset": 404,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_THD_V1",
+          "offset": 408,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_THD_V2",
+          "offset": 412,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_THD_V3",
+          "offset": 416,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_THD_I1",
+          "offset": 420,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_THD_I2",
+          "offset": 424,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_STAR_THD_I3",
+          "offset": 428,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_KVAH",
+          "offset": 432,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_KVARH",
+          "offset": 436,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_KWH",
+          "offset": 440,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_CURRENT",
+          "offset": 444,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_VOLTAGE",
+          "offset": 448,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_POWER_FACTOR",
+          "offset": 452,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_THD_V1",
+          "offset": 456,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_THD_V2",
+          "offset": 460,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_THD_V3",
+          "offset": 464,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_THD_I1",
+          "offset": 468,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_THD_I2",
+          "offset": 472,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1A2_DELTA_THD_I3",
+          "offset": 476,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5C_KWH",
+          "offset": 480,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5C_CURRENT",
+          "offset": 484,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5C_VOLTAGE",
+          "offset": 488,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5C_POWER_FACTOR",
+          "offset": 492,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5D_KWH",
+          "offset": 496,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5D_CURRENT",
+          "offset": 500,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5D_VOLTAGE",
+          "offset": 504,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD5D_POWER_FACTOR",
+          "offset": 508,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD3A_KWH",
+          "offset": 512,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD3A_CURRENT",
+          "offset": 516,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD3A_VOLTAGE",
+          "offset": 520,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD3A_POWER_FACTOR",
+          "offset": 524,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_KVAH",
+          "offset": 528,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_KVARH",
+          "offset": 532,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_KWH",
+          "offset": 536,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_CURRENT",
+          "offset": 540,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_VOLTAGE",
+          "offset": 544,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_POWER_FACTOR",
+          "offset": 548,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_THD_V1",
+          "offset": 552,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_THD_V2",
+          "offset": 556,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_THD_V3",
+          "offset": 560,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_THD_I1",
+          "offset": 564,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_THD_I2",
+          "offset": 568,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_STAR_THD_I3",
+          "offset": 572,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_KVAH",
+          "offset": 576,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_KVARH",
+          "offset": 580,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_KWH",
+          "offset": 584,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_CURRENT",
+          "offset": 588,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_VOLTAGE",
+          "offset": 592,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_POWER_FACTOR",
+          "offset": 596,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_THD_V1",
+          "offset": 600,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_THD_V2",
+          "offset": 604,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_THD_V3",
+          "offset": 608,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_THD_I1",
+          "offset": 612,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_THD_I2",
+          "offset": 616,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B1_DELTA_THD_I3",
+          "offset": 620,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_KVAH",
+          "offset": 624,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_KVARH",
+          "offset": 628,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_KWH",
+          "offset": 632,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_CURRENT",
+          "offset": 636,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_VOLTAGE",
+          "offset": 640,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_POWER_FACTOR",
+          "offset": 644,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_THD_V1",
+          "offset": 648,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_THD_V2",
+          "offset": 652,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_THD_V3",
+          "offset": 656,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_THD_I1",
+          "offset": 660,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_THD_I2",
+          "offset": 664,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_STAR_THD_I3",
+          "offset": 668,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_KVAH",
+          "offset": 672,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_KVARH",
+          "offset": 676,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_KWH",
+          "offset": 680,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_CURRENT",
+          "offset": 684,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_VOLTAGE",
+          "offset": 688,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_POWER_FACTOR",
+          "offset": 692,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_THD_V1",
+          "offset": 696,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_THD_V2",
+          "offset": 700,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_THD_V3",
+          "offset": 704,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_THD_I1",
+          "offset": 708,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_THD_I2",
+          "offset": 712,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JRD1B2_DELTA_THD_I3",
+          "offset": 716,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_KVAH",
+          "offset": 720,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_KVARH",
+          "offset": 724,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_KWH",
+          "offset": 728,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_CURRENT",
+          "offset": 732,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_VOLTAGE",
+          "offset": 736,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_POWER_FACTOR",
+          "offset": 740,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_THD_V1",
+          "offset": 744,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_THD_V2",
+          "offset": 748,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_THD_V3",
+          "offset": 752,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_THD_I1",
+          "offset": 756,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_THD_I2",
+          "offset": 760,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_STAR_THD_I3",
+          "offset": 764,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_KVAH",
+          "offset": 768,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_KVARH",
+          "offset": 772,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_KWH",
+          "offset": 776,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_CURRENT",
+          "offset": 780,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_VOLTAGE",
+          "offset": 784,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_POWER_FACTOR",
+          "offset": 788,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_THD_V1",
+          "offset": 792,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_THD_V2",
+          "offset": 796,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_THD_V3",
+          "offset": 800,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_THD_I1",
+          "offset": 804,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_THD_I2",
+          "offset": 808,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A1_DELTA_THD_I3",
+          "offset": 812,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_KVAH",
+          "offset": 816,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_KVARH",
+          "offset": 820,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_KWH",
+          "offset": 824,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_CURRENT",
+          "offset": 828,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_VOLTAGE",
+          "offset": 832,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_POWER_FACTOR",
+          "offset": 836,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_THD_V1",
+          "offset": 840,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_THD_V2",
+          "offset": 844,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_THD_V3",
+          "offset": 848,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_THD_I1",
+          "offset": 852,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_THD_I2",
+          "offset": 856,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_STAR_THD_I3",
+          "offset": 860,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_KVAH",
+          "offset": 864,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_KVARH",
+          "offset": 868,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_KWH",
+          "offset": 872,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_CURRENT",
+          "offset": 876,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_VOLTAGE",
+          "offset": 880,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_POWER_FACTOR",
+          "offset": 884,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_THD_V1",
+          "offset": 888,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_THD_V2",
+          "offset": 892,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_THD_V3",
+          "offset": 896,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_THD_I1",
+          "offset": 900,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_THD_I2",
+          "offset": 904,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1A2_DELTA_THD_I3",
+          "offset": 908,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_KVAH",
+          "offset": 912,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_KVARH",
+          "offset": 916,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_KWH",
+          "offset": 920,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_CURRENT",
+          "offset": 924,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_VOLTAGE",
+          "offset": 928,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_POWER_FACTOR",
+          "offset": 932,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_THD_V1",
+          "offset": 936,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_THD_V2",
+          "offset": 940,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_THD_V3",
+          "offset": 944,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_THD_I1",
+          "offset": 948,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_THD_I2",
+          "offset": 952,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_STAR_THD_I3",
+          "offset": 956,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_KVAH",
+          "offset": 960,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_KVARH",
+          "offset": 964,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_KWH",
+          "offset": 968,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_CURRENT",
+          "offset": 972,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_VOLTAGE",
+          "offset": 976,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_POWER_FACTOR",
+          "offset": 980,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_THD_V1",
+          "offset": 984,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_THD_V2",
+          "offset": 988,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_THD_V3",
+          "offset": 992,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_THD_I1",
+          "offset": 996,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_THD_I2",
+          "offset": 1000,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B1_DELTA_THD_I3",
+          "offset": 1004,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_KVAH",
+          "offset": 1008,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_KVARH",
+          "offset": 1012,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_KWH",
+          "offset": 1016,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_CURRENT",
+          "offset": 1020,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_VOLTAGE",
+          "offset": 1024,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_POWER_FACTOR",
+          "offset": 1028,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_THD_V1",
+          "offset": 1032,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_THD_V2",
+          "offset": 1036,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_THD_V3",
+          "offset": 1040,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_THD_I1",
+          "offset": 1044,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_THD_I2",
+          "offset": 1048,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_STAR_THD_I3",
+          "offset": 1052,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_KVAH",
+          "offset": 1056,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_KVARH",
+          "offset": 1060,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_KWH",
+          "offset": 1064,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_CURRENT",
+          "offset": 1068,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_VOLTAGE",
+          "offset": 1072,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_POWER_FACTOR",
+          "offset": 1076,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_THD_V1",
+          "offset": 1080,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_THD_V2",
+          "offset": 1084,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_THD_V3",
+          "offset": 1088,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_THD_I1",
+          "offset": 1092,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_THD_I2",
+          "offset": 1096,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_JD1B2_DELTA_THD_I3",
+          "offset": 1100,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_VIB_FEEDER_KWH",
+          "offset": 1104,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_VIB_FEEDER_CURRENT",
+          "offset": 1108,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_VIB_FEEDER_VOLTAGE",
+          "offset": 1112,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_VIB_FEEDER_POWER_FACTOR",
+          "offset": 1116,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_KWH",
+          "offset": 1120,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_CURRENT",
+          "offset": 1124,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_VOLTAGE",
+          "offset": 1128,
+          "db_number": 10,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "PLC7_ACDB_POWER_FACTOR",
+          "offset": 1132,
+          "db_number": 10,
+          "data_type": "real"
+        }
+      ]
+    },
+    {
+      "name": "PLC8_ER2",
+      "ip": "10.81.110.24",
+      "rack": 0,
+      "slot": 1,
+      "enabled": true,
+      "tags": [
+        {
+          "tag_name": "ER-2_JR2C_DRIVE_STAR_KWH",
+          "offset": 0,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_JR2C_DRIVE_STAR_CURRENT",
+          "offset": 4,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_JR2C_DRIVE_STAR_VOLTAGE",
+          "offset": 8,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_JR2C_DRIVE_STAR_POWER_FACTOR",
+          "offset": 12,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_JR2C_DRIVE_DELTA_KWH",
+          "offset": 16,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_JR2C_DRIVE_DELTA_CURRENT",
+          "offset": 20,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_JR2C_DRIVE_DELTA_VOLTAGE",
+          "offset": 24,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_JR2C_DRIVE_DELTA_POWER_FACTOR",
+          "offset": 28,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M1_JR1A_DRIVE_STAR_KWH",
+          "offset": 32,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M1_JR1A_DRIVE_STAR_CURRENT",
+          "offset": 36,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M1_JR1A_DRIVE_STAR_VOLTAGE",
+          "offset": 40,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M1_JR1A_DRIVE_STAR_POWER_FACTOR",
+          "offset": 44,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M1_JR1A_DRIVE_DELTA_KWH",
+          "offset": 48,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M1_JR1A_DRIVE_DELTA_CURRENT",
+          "offset": 52,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M1_JR1A_DRIVE_DELTA_VOLTAGE",
+          "offset": 56,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M1_JR1A_DRIVE_DELTA_POWER_FACTOR",
+          "offset": 60,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M2_JR1A_DRIVE_STAR_KWH",
+          "offset": 64,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M2_JR1A_DRIVE_STAR_CURRENT",
+          "offset": 68,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M2_JR1A_DRIVE_STAR_VOLTAGE",
+          "offset": 72,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M2_JR1A_DRIVE_STAR_POWER_FACTOR",
+          "offset": 76,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M2_JR1A_DRIVE_DELTA_KWH",
+          "offset": 80,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M2_JR1A_DRIVE_DELTA_CURRENT",
+          "offset": 84,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M2_JR1A_DRIVE_DELTA_VOLTAGE",
+          "offset": 88,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_M2_JR1A_DRIVE_DELTA_POWER_FACTOR",
+          "offset": 92,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_ACDB_KWH",
+          "offset": 96,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_ACDB_CURRENT",
+          "offset": 100,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_ACDB_VOLTAGE",
+          "offset": 104,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "ER-2_ACDB_POWER_FACTOR",
+          "offset": 108,
+          "db_number": 8,
+          "data_type": "real"
+        }
+      ]
+    },
+    {
+      "name": "PLC9_LPG",
+      "ip": "10.81.110.25",
+      "rack": 0,
+      "slot": 1,
+      "enabled": true,
+      "tags": [
+        {
+          "tag_name": "LPG_SECTION_MLDB_KWH",
+          "offset": 0,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_MLDB_CURRENT",
+          "offset": 4,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_MLDB_VOLTAGE",
+          "offset": 8,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_MLDB_POWER_FACTOR",
+          "offset": 12,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_VFD_KWH",
+          "offset": 16,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_VFD_CURRENT",
+          "offset": 20,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_VFD_VOLTAGE",
+          "offset": 24,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_VFD_POWER_FACTOR",
+          "offset": 28,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_LTPANEL_KWH",
+          "offset": 32,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_LTPANEL_CURRENT",
+          "offset": 36,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_LTPANEL_VOLTAGE",
+          "offset": 40,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_LTPANEL_POWER_FACTOR",
+          "offset": 44,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_CSS_PANEL_1_KVAH",
+          "offset": 48,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_CSS_PANEL_1_KVARH",
+          "offset": 52,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_CSS_PANEL_1_KWH",
+          "offset": 56,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_CSS_PANEL_1_CURRENT",
+          "offset": 60,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_CSS_PANEL_1_VOLTAGE",
+          "offset": 64,
+          "db_number": 8,
+          "data_type": "real"
+        },
+        {
+          "tag_name": "LPG_SECTION_CSS_PANEL_1_POWER_FACTOR",
+          "offset": 68,
+          "db_number": 8,
+          "data_type": "real"
+        }
+      ]
+    }
+  ]
+}

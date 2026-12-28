@@ -1,0 +1,128 @@
+"""PostgreSQL storage. Connection settings come from the standard PG* environment variables."""
+import collections
+import io
+import logging
+import threading
+
+import psycopg2
+
+log = logging.getLogger("store")
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS tags (
+    id serial PRIMARY KEY, plc text NOT NULL, name text NOT NULL, UNIQUE (plc, name));
+CREATE TABLE IF NOT EXISTS samples (
+    ts timestamptz NOT NULL, tag_id integer NOT NULL, value double precision NOT NULL);
+CREATE INDEX IF NOT EXISTS samples_tag_ts ON samples (tag_id, ts);
+CREATE TABLE IF NOT EXISTS status_log (
+    ts timestamptz NOT NULL, plc text NOT NULL, up boolean NOT NULL, latency_ms real);
+CREATE INDEX IF NOT EXISTS status_log_plc_ts ON status_log (plc, ts);
+CREATE OR REPLACE VIEW history AS
+    SELECT s.ts, t.plc, t.name AS tag, s.value FROM samples s JOIN tags t ON t.id = s.tag_id;
+"""
+
+UPTIME = """
+SELECT avg(up::int) FILTER (WHERE ts > now() - interval '24 hours') * 100,
+       avg(up::int) FILTER (WHERE ts > now() - interval '7 days') * 100,
+       (SELECT min(ts) FROM status_log WHERE plc = %(plc)s AND ts > coalesce(
+           (SELECT max(ts) FROM status_log WHERE plc = %(plc)s AND up <> %(up)s), '-infinity'))
+FROM status_log WHERE plc = %(plc)s AND ts > now() - interval '7 days'
+"""
+
+
+class Store(threading.Thread):
+    # ponytail: outage buffer lives in memory (~75 min at 1100 tags / 5 s) and is lost on restart;
+    # spool to disk if longer database outages must not lose data.
+    MAX_BUFFERED = 1_000_000
+
+    def __init__(self):
+        super().__init__(daemon=True, name="store")
+        self.queue = collections.deque()  # (ts, plc, [(tag, value), ...])
+        self.lock = threading.Lock()
+        self.buffered = self.dropped = 0
+        self.error = "Connecting"
+        self.ids = {}
+        self.conn = None
+        self.status_rows = collections.deque(maxlen=100_000)
+        self.stop = threading.Event()
+
+    def add(self, ts, plc, values):
+        with self.lock:
+            self.queue.append((ts, plc, values))
+            self.buffered += len(values)
+            while self.buffered > self.MAX_BUFFERED:
+                n = len(self.queue.popleft()[2])
+                self.buffered -= n
+                self.dropped += n
+
+    def run(self):
+        while not self.stop.wait(5 if self.error else 1):
+            try:
+                self.flush()
+                self.error = None
+            except Exception as e:
+                if not self.error or self.error == "Connecting":
+                    log.exception("database write failed; buffering")
+                self.error = str(e).strip().splitlines()[0] if str(e).strip() else type(e).__name__
+                self.disconnect()
+
+    def disconnect(self):
+        if self.conn:
+            self.conn.close()
+        self.conn, self.ids = None, {}
+
+    def flush(self):
+        if not self.conn:
+            self.conn = psycopg2.connect("", connect_timeout=5, application_name="ems")
+            with self.conn, self.conn.cursor() as c:
+                c.execute(SCHEMA)
+        while True:
+            with self.lock:
+                batch = [self.queue.popleft() for _ in range(min(500, len(self.queue)))]
+            if not batch:
+                break
+            try:
+                self.write(batch)
+            except Exception:
+                with self.lock:
+                    self.queue.extendleft(reversed(batch))
+                raise
+            with self.lock:
+                self.buffered -= sum(len(b[2]) for b in batch)
+        with self.conn, self.conn.cursor() as c:
+            c.execute("SELECT 1")  # notice a lost database even when nothing is being scanned
+
+    def write(self, batch):
+        with self.conn, self.conn.cursor() as c:
+            for key in {(plc, tag) for _, plc, values in batch for tag, _ in values} - self.ids.keys():
+                c.execute("INSERT INTO tags (plc, name) VALUES (%s, %s) ON CONFLICT DO NOTHING", key)
+                c.execute("SELECT id FROM tags WHERE plc = %s AND name = %s", key)
+                self.ids[key] = c.fetchone()[0]
+            c.copy_expert(
+                "COPY samples (ts, tag_id, value) FROM STDIN",
+                io.StringIO("".join(
+                    f"{ts.isoformat()}\t{self.ids[plc, tag]}\t{value!r}\n"
+                    for ts, plc, values in batch for tag, value in values)))
+
+    def record_status(self, rows):
+        """Save (ts, plc, up, latency_ms) rows; return {plc: (pct_24h, pct_7d, since)}, empty if the DB is down."""
+        self.status_rows.extend(rows)
+        try:
+            conn = psycopg2.connect("", connect_timeout=5, application_name="ems-status")
+        except psycopg2.Error:
+            return {}
+        try:
+            with conn, conn.cursor() as c:
+                c.execute(SCHEMA)
+                c.executemany("INSERT INTO status_log VALUES (%s, %s, %s, %s)", list(self.status_rows))
+                out = {}
+                for _, plc, up, _ in rows:
+                    c.execute(UPTIME, {"plc": plc, "up": up})
+                    out[plc] = c.fetchone()
+            self.status_rows.clear()
+            return out
+        except psycopg2.Error:
+            log.exception("status log write failed; will retry")
+            return {}
+        finally:
+            conn.close()

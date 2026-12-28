@@ -1,0 +1,59 @@
+# EMS Collector
+
+Reads tags from Siemens S7 PLCs, stores them in PostgreSQL, and provides a web page to manage PLCs, tags, scan
+intervals and PLC status. Python, Flask, Jinja. It only reads from the PLCs and never writes to them.
+
+## Install on the Windows server
+
+Needs Python 3.11 or newer and PostgreSQL. The server must reach the PLCs on TCP port 102.
+
+1. Copy this folder to the server (without `.venv`).
+2. Create the database: `createdb -U postgres ems`. The app creates its own tables.
+3. In an Administrator PowerShell, in this folder:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File install.ps1   # first run creates .env
+   notepad .env                                           # set PGPASSWORD, and HOST if needed
+   powershell -ExecutionPolicy Bypass -File install.ps1   # installs and starts it
+   ```
+
+4. Open <http://localhost:8080>.
+
+The app runs as the scheduled task "EMS Collector" and starts with Windows. After changing `.env` or the code, run
+`install.ps1` again. The log is `logs\app.log`.
+
+**Server without internet:** on a PC with the same Python version, run
+`pip download -r requirements.txt -d wheels` and copy the `wheels` folder along.
+
+**Access from other PCs:** set `HOST=0.0.0.0` in `.env` and allow port 8080 in Windows Firewall. There is no login, so
+anyone who can open the page can change the configuration. Limit the firewall rule to the machines that need it.
+
+## How it behaves
+
+- `historian_config.json` holds all PLCs, tags and timing. The web page edits this file. After editing it by hand,
+  restart the task.
+- Each PLC is scanned independently, so a dead PLC does not delay the others. It is retried every 10 seconds, or at
+  its scan interval if that is longer.
+- A status check is a connection to the PLC's S7 port. Uptime is the share of checks that succeeded; time when the app
+  was not running is not counted.
+- If PostgreSQL is down, up to 1,000,000 values are kept in memory and written when it returns. They are lost if the
+  app stops first.
+- "Tag errors" means the PLC answered but refused a read: usually a wrong DB number, an offset past the end of the DB,
+  or "Optimized block access" enabled on the DB. S7-1200/1500 also need PUT/GET access permitted.
+
+## Reading the data
+
+```sql
+SELECT ts, value FROM history
+WHERE plc = 'PLC1_SS1' AND tag = 'HT_INCOMER1_KWH' AND ts > now() - interval '1 day' ORDER BY ts;
+```
+
+## Disk space
+
+1,116 tags every 5 seconds is about 19 million rows, or 1.5 GB, per day. Nothing is deleted automatically. Increase
+the scan interval (60 s needs about 130 MB per day), or install TimescaleDB and run `timescale.sql` to compress older
+data.
+
+## Test
+
+`python test_app.py` runs against a simulated PLC.
