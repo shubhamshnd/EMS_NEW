@@ -20,6 +20,7 @@ FORMATS = {"int": ">h", "word": ">H", "dint": ">i", "dword": ">I", "real": ">f"}
 MAX_BLOCK = 200  # bytes; fits one request at the smallest S7 PDU (240)
 MAX_GAP = 32  # unused bytes worth reading to save a round trip
 RECONNECT_SECONDS = 10
+LINK_REST_SECONDS = 3  # after a failed connection attempt; shorter than any retry
 CAPTURE_RETRY_SECONDS = 5
 CAPTURE_GRACE_SECONDS = 15 * 60  # keep trying this long after the scheduled time, then report it missed
 CAPTURE_WARMUP_SECONDS = 10  # prove the connection works shortly before a capture
@@ -66,13 +67,54 @@ def decode(tag, data, base):
     return value if math.isfinite(value) else None
 
 
+class Link:
+    """One S7 connection, shared by every PLC entry with the same address: devices allow only a few connections."""
+    open_links, guard = {}, threading.Lock()
+
+    def __init__(self, address):
+        self.address = address
+        self.lock = threading.Lock()  # held for a whole scan, so entries on one device take turns
+        self.client = snap7.Client()
+        self.users = 0
+        self.failed, self.failure = -math.inf, None
+
+    @classmethod
+    def join(cls, plc):
+        address = plc["ip"], plc["rack"], plc["slot"], plc.get("port", 102)
+        with cls.guard:
+            link = cls.open_links.setdefault(address, cls(address))
+            link.users += 1
+            return link
+
+    def leave(self):
+        with self.guard:
+            self.users -= 1
+            if self.users:
+                return
+            del self.open_links[self.address]
+        with self.lock:
+            self.client.disconnect()
+
+    def connect(self):
+        """Connect if needed. Right after a failure, repeat it instead of making every entry wait for a timeout."""
+        if self.client.get_connected():
+            return
+        if time.monotonic() - self.failed < LINK_REST_SECONDS:
+            raise ConnectionError(self.failure)
+        try:
+            self.client.connect(*self.address)
+        except Exception as e:
+            self.failed, self.failure = time.monotonic(), f"Opening the S7 connection: {e}"
+            raise ConnectionError(self.failure) from e
+
+
 class Worker(threading.Thread):
     def __init__(self, plc, interval, store, times=()):
         super().__init__(daemon=True, name=f"scan-{plc['name']}")
         self.plc, self.interval, self.store, self.times_of_day = plc, interval, store, times
         self.blocks = plan(plc["tags"])
         self.stop = threading.Event()
-        self.client = snap7.Client()
+        self.link = Link.join(plc)
         self.times = collections.deque(maxlen=60)  # ms, successful scans
         self.last_scan = self.error = None
         self.missed = 0
@@ -81,16 +123,28 @@ class Worker(threading.Thread):
 
     def scan(self, scheduled=None, keep=True):
         """Read every tag. `scheduled` marks a capture; keep=False only exercises the connection."""
-        if not self.client.get_connected():
-            self.client.connect(self.plc["ip"], self.plc["rack"], self.plc["slot"], self.plc.get("port", 102))
-        ts, began = now(), time.perf_counter()
+        with self.link.lock:
+            self.link.connect()
+            ts, began = now(), time.perf_counter()
+            values, errors = self.read()
+            self.times.append((time.perf_counter() - began) * 1000)
+        self.last_scan, self.values, self.tag_errors = ts, values, errors
+        if values and keep:
+            self.store.add(ts, self.plc["name"], list(values.items()))
+        if scheduled:
+            self.store.add_capture(scheduled, ts, self.plc["name"], list(values.items()))
+
+    def read(self):
+        """({tag: value}, {tag: error}). Drops the connection and raises if it broke."""
         values, errors = {}, {}
+        client = self.link.client
         for db, start, size, tags in self.blocks:
             try:
-                data = self.client.db_read(db, start, size)
+                data = client.db_read(db, start, size)
             except Exception as e:
-                if not self.client.get_connected():
-                    raise
+                if not client.get_connected():
+                    client.disconnect()
+                    raise ConnectionError(f"Reading DB{db}, bytes {start} to {start + size - 1}: {e}") from e
                 # The PLC answered but refused this block (missing DB, DB too short, optimized access).
                 errors.update({t["tag_name"]: str(e) for t in tags})
                 continue
@@ -100,12 +154,7 @@ class Worker(threading.Thread):
                     errors[t["tag_name"]] = "Not a valid number (NaN)"
                 else:
                     values[t["tag_name"]] = value
-        self.times.append((time.perf_counter() - began) * 1000)
-        self.last_scan, self.values, self.tag_errors = ts, values, errors
-        if values and keep:
-            self.store.add(ts, self.plc["name"], list(values.items()))
-        if scheduled:
-            self.store.add_capture(scheduled, ts, self.plc["name"], list(values.items()))
+        return values, errors
 
     def attempt(self, **how):
         """scan() with failures recorded instead of raised."""
@@ -116,7 +165,6 @@ class Worker(threading.Thread):
                 log.warning("%s: scan failed: %s", self.plc["name"], e)
             self.error = str(e) or type(e).__name__
             self.values, self.tag_errors = {}, {}
-            self.client.disconnect()
             return False
         if self.error:
             log.info("%s: scanning again", self.plc["name"])
@@ -161,7 +209,7 @@ class Worker(threading.Thread):
                     # Short waits, because the server's clock may be corrected while we sleep.
                     self.stop.wait(max(0, min(due - clock, left - CAPTURE_HOLD_SECONDS if left > 0 else 5, 5)))
         finally:
-            self.client.disconnect()
+            self.link.leave()
 
     def following(self, due):
         """Next scan on the time grid; scans that could not keep up are counted instead of bunched up."""

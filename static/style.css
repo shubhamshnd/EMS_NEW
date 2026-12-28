@@ -74,7 +74,7 @@ td.state { text-align: center; font-weight: 600; font-size: 11px; }
 .UP, .OK { background: var(--up-bg); } .DOWN, .CRITICAL { background: var(--down-bg); }
 .WARNING { background: var(--warn-bg); } .PENDING, .DISABLED { background: var(--idle-bg); }
 .dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #98a3ae; }
-.dot.up { background: var(--up); } .dot.down { background: var(--down); }
+.dot.up { background: var(--up); } .dot.warn { background: #e39a1b; } .dot.down { background: var(--down); }
 .timeline { position: relative; height: 14px; min-width: 240px; background: var(--idle-bg); }
 .timeline i { position: absolute; top: 0; bottom: 0; min-width: 1px; }
 .timeline .UP, .legend .UP { background: var(--up); }

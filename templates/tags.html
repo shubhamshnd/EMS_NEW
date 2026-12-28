@@ -5,7 +5,7 @@
 <section class="pane">
   <h2 class="bar">PLC</h2>
   <div class="grid tree" id="tree">
-    {% for p in cfg.plcs %}<a href="{{ url_for('tags', plc=p.name) }}" {% if p.name == plc.name %}aria-current="true"{% endif %}><b class="dot {{ host_state(p) | lower }}" title="{{ host_state(p) }}"></b>{{ p.name }}<span>{{ p.tags | length }}</span></a>{% endfor %}
+    {% for p in cfg.plcs %}<a href="{{ url_for('tags', plc=p.name) }}" {% if p.name == plc.name %}aria-current="true"{% endif %}>{% set scan = scan_state(p) %}{% set failing = host_state(p) == "UP" and scan[0] in ("CRITICAL", "WARNING") %}<i data-live="dot:{{ p.name }}"><b class="dot {{ "warn" if failing else host_state(p) | lower }}" title="{{ host_state(p) }}{% if failing %}, but: {{ scan[1] }}{% endif %}"></b></i>{{ p.name }}<span>{{ p.tags | length }}</span></a>{% endfor %}
   </div>
 </section>
 <section class="pane">

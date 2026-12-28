@@ -39,6 +39,8 @@ page uses plain HTTP, so use a password you use nowhere else.
   restart the task.
 - Each PLC is scanned independently, so a dead PLC does not delay the others. It is retried every 10 seconds, or at
   its scan interval if that is longer.
+- PLC entries with the same IP, rack, slot and port share one connection and are read one after another, because a
+  device accepts only a few connections.
 - At each capture time (00:00 by default, Configure > Timing) every PLC worker reads all its tags at the same moment.
   A PLC that does not answer is retried for 15 minutes; the real read time is stored next to the scheduled time. The
   times follow the server's clock, so keep Windows time synchronisation on, ideally for the PLCs as well.

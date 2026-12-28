@@ -225,6 +225,39 @@ def test_axis_ticks():
     assert [t[1] for t in ticks] == ["16:00", "20:00"] and abs(ticks[0][0] - 160 / 600) < 1e-9
 
 
+def test_shared_connection():
+    """Entries on one device use one connection, survive each other leaving, and all recover after it drops."""
+    server = Server(log=False)
+    for db in (1, 2):
+        server.register_area(SrvArea.DB, db, bytearray(struct.pack(">f", db)))
+    server.start(PORT + 2)
+    entry = lambda n: {"name": f"P{n}", "ip": "127.0.0.1", "port": PORT + 2, "rack": 0, "slot": 1,
+                       "tags": [{"tag_name": "A", "db_number": n, "offset": 0, "data_type": "real"}]}
+    a, b = (Worker(entry(n), 0.5, Store()) for n in (1, 2))
+    try:
+        assert a.link is b.link
+        a.start(), b.start()
+        both = lambda: a.values.get("A") == 1.0 and b.values.get("A") == 2.0
+        wait_for(both)
+        assert server.get_status()[2] == 1, "one connection for both"
+        link = a.link
+        with link.lock:
+            link.client.disconnect()
+        a.values, b.values = {}, {}
+        wait_for(both)
+        a.stop.set()
+        a.join(5)
+        b.values = {}
+        wait_for(lambda: b.values)
+        assert link.client.get_connected() and link.users == 1
+    finally:
+        for w in (a, b):
+            w.stop.set()
+            w.join(5)
+        server.stop()
+    assert not link.client.connected and link.address not in link.open_links
+
+
 def test_buffer_limit():
     store = Store()
     store.MAX_BUFFERED = 5
@@ -242,6 +275,7 @@ if __name__ == "__main__":
         test_availability()
         test_axis_ticks()
         test_next_capture()
+        test_shared_connection()
         test_capture()
         test_buffer_limit()
         test_app(tmp / "config.json")
