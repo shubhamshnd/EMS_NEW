@@ -1,4 +1,4 @@
-# EMS Collector
+# PLC Monitor
 
 Reads tags from Siemens S7 PLCs, stores them in PostgreSQL, and provides a web page to manage PLCs, tags, scan
 intervals and PLC status. Python, Flask, Jinja. It only reads from the PLCs and never writes to them.
@@ -13,20 +13,24 @@ Needs Python 3.11 or newer and PostgreSQL. The server must reach the PLCs on TCP
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File install.ps1   # first run creates .env
-   notepad .env                                           # set PGPASSWORD, and HOST if needed
+   notepad .env                                           # set PGPASSWORD, EDIT_PASSWORD, and HOST if needed
    powershell -ExecutionPolicy Bypass -File install.ps1   # installs and starts it
    ```
 
 4. Open <http://localhost:8080>.
 
-The app runs as the scheduled task "EMS Collector" and starts with Windows. After changing `.env` or the code, run
+PLC Monitor runs as the scheduled task "EMS Collector" (its original name) and starts with Windows. After changing `.env` or the code, run
 `install.ps1` again. The log is `logs\app.log`.
 
 **Server without internet:** on a PC with the same Python version, run
 `pip download -r requirements.txt -d wheels` and copy the `wheels` folder along.
 
-**Access from other PCs:** set `HOST=0.0.0.0` in `.env` and allow port 8080 in Windows Firewall. There is no login, so
-anyone who can open the page can change the configuration. Limit the firewall rule to the machines that need it.
+**Access from other PCs:** set `HOST=0.0.0.0` in `.env` and allow port 8080 in Windows Firewall. Everyone
+who can open the page can view it. Changing the configuration needs edit mode.
+
+**Edit mode:** set `EDIT_PASSWORD` in `.env` and restart the app, then use the Edit mode button at the top right. It
+ends 60 minutes after the last change, or when the app restarts. While `EDIT_PASSWORD` is empty nobody can edit. The
+page uses plain HTTP, so use a password you use nowhere else.
 
 ## How it behaves
 

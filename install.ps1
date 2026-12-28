@@ -22,4 +22,4 @@ $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoi
 Stop-ScheduledTask -TaskName 'EMS Collector' -ErrorAction SilentlyContinue
 Register-ScheduledTask -TaskName 'EMS Collector' -Action $action -Trigger $trigger -Settings $settings -User 'SYSTEM' -RunLevel Highest -Force | Out-Null
 Start-ScheduledTask -TaskName 'EMS Collector'
-Write-Host 'EMS Collector is running. Log: logs\app.log'
+Write-Host 'PLC Monitor is running. Log: logs\app.log'

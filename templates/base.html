@@ -3,13 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}EMS Collector{% endblock %}</title>
+  <title>{% block title %}PLC Monitor{% endblock %}</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body>
-  <nav><a href="{{ url_for('home') }}">EMS Collector</a></nav>
+  <nav>
+    <a href="{{ url_for('home') }}">PLC Monitor</a>
+    {% if edit_mode %}
+    <form method="post" action="{{ url_for('stop_editing') }}"><span class="badge WARNING">Edit mode</span><button>Stop editing</button></form>
+    {% else %}
+    <button type="button" id="edit">Edit mode</button>
+    {% endif %}
+  </nav>
   <main>
     {% for category, message in get_flashed_messages(with_categories=true) %}
     <p class="notice {{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
@@ -24,6 +31,17 @@
     <span class="end" id="stale" role="status" hidden><b class="dot down"></b>No answer from the server, values are old</span>
     <span class="end" data-live="now">Updated {{ now | when }}</span>
   </footer>
+  {% if not edit_mode %}
+  <dialog id="login" aria-labelledby="login-title">
+    <form method="post" action="{{ url_for('start_editing') }}">
+      <h2 id="login-title">Turn on edit mode</h2>
+      <input type="hidden" name="next" value="{{ request.full_path if request.method == 'GET' else request.path }}">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+      <div class="buttons"><button type="button" id="login-cancel">Cancel</button><button class="primary">Start editing</button></div>
+    </form>
+  </dialog>
+  {% endif %}
   <dialog id="confirm" aria-labelledby="question">
     <form method="dialog">
       <p id="question"></p>

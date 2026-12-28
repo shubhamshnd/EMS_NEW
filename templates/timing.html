@@ -25,13 +25,15 @@
 <aside class="pane">
   <h2 class="bar">Intervals</h2>
   <form class="properties" method="post">
+    <fieldset {{ 'disabled' if not edit_mode }}>
     <label for="scan">Scan every (s)</label><input id="scan" name="scan_interval" type="number" min="0.5" max="86400" step="any" value="{{ form.scan_interval | value }}" required>
     <label for="check">Status check every (min)</label><input id="check" name="status_check_minutes" type="number" min="0.5" max="1440" step="any" value="{{ form.status_check_minutes | value }}" required>
-    {% for t in form.capture_times + [""] %}<label for="capture{{ loop.index }}">{{ "Capture at" if t else "Add capture at" }}</label><input id="capture{{ loop.index }}" name="capture_times" type="time" value="{{ t }}">
+    {% for t in form.capture_times + ([""] if edit_mode else []) %}<label for="capture{{ loop.index }}">{{ "Capture at" if t else "Add capture at" }}</label><input id="capture{{ loop.index }}" name="capture_times" type="time" value="{{ t }}">
     {% endfor %}
-    <p>At each capture time all PLCs are read at the same moment and every tag is saved, whatever the scan interval. Clear a time to remove it. Times follow this server's clock.</p>
+    <p>At each capture time all PLCs are read at the same moment and every tag is saved, whatever the scan interval.{% if edit_mode %} Clear a time to remove it.{% endif %} Times follow this server's clock.</p>
     <p>The scan interval applies to every PLC that has no interval of its own. Average and slowest cover the last 60 scans.</p>
-    <div class="buttons"><button class="primary">Save</button></div>
+    {% if edit_mode %}<div class="buttons"><button class="primary">Save</button></div>{% endif %}
+    </fieldset>
   </form>
 </aside>
 {% endblock %}

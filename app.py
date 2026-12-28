@@ -1,12 +1,14 @@
+import hmac
 import logging
 import logging.handlers
 import os
+import time
 from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import psycopg2
-from flask import Flask, abort, flash, redirect, render_template, request, url_for
+from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
 
 from config import SIZES, Config, find
 from scanner import Scanner, now
@@ -14,6 +16,13 @@ from store import Store, availability
 
 BASE = Path(__file__).resolve().parent
 PERIODS = {"24h": ("Last 24 hours", 1), "7d": ("Last 7 days", 7), "30d": ("Last 30 days", 30)}
+
+
+EDIT_MINUTES = 60  # edit mode ends this long after the last change
+MAX_TRIES, LOCK_SECONDS = 5, 60  # wrong passwords per address before it has to wait
+OPEN_POSTS = {"start_editing", "stop_editing", "check_now"}  # every other POST needs edit mode
+
+log = logging.getLogger("app")
 
 
 def load_env(path):
@@ -24,16 +33,60 @@ def load_env(path):
                 os.environ.setdefault(key.strip(), value.strip())
 
 
-def create_app(config, scanner, store):
+def create_app(config, scanner, store, password=""):
     app = Flask(__name__)
-    app.secret_key = os.urandom(32)  # only signs one-shot flash messages
+    app.secret_key = os.urandom(32)  # new on every start, so a restart also ends edit mode
+    app.config.update(SESSION_COOKIE_NAME="plc_monitor", SESSION_COOKIE_SAMESITE="Strict")
+    failures = {}  # address -> (wrong passwords, time of the last one)
+
+    def editing():
+        return session.get("edit_until", 0) > time.time()
 
     @app.before_request
     def same_origin_only():
-        # No login, so at least stop other websites from submitting our forms.
+        # Stop other websites from submitting our forms.
         origin = request.headers.get("Origin")
         if request.method == "POST" and origin and urlsplit(origin).netloc != request.host:
             abort(403)
+
+    @app.before_request
+    def edit_mode_only():
+        if request.method in ("GET", "HEAD", "OPTIONS") or request.endpoint in OPEN_POSTS:
+            return None
+        if editing():
+            session["edit_until"] = time.time() + EDIT_MINUTES * 60
+            return None
+        flash("Not saved: edit mode is off. Turn it on at the top right and try again.", "error")
+        page = {"save_tag": "tags", "delete_tag": "tags", "save_timing": "timing"}.get(request.endpoint, "plcs")
+        return redirect(url_for(page, plc=request.args.get("plc")))
+
+    @app.post("/edit")
+    def start_editing():
+        back = request.form.get("next", "")
+        if not back.startswith("/") or back[1:2] in ("/", "\\"):  # only ever return to our own pages
+            back = url_for("home")
+        address = request.remote_addr
+        tries, last = failures.get(address, (0, 0))
+        if time.time() - last > LOCK_SECONDS:
+            tries = 0
+        if not password:
+            flash("Editing is off because EDIT_PASSWORD is not set in .env on the server.", "error")
+        elif tries >= MAX_TRIES:
+            flash("Too many wrong passwords. Wait a minute and try again.", "error")
+        elif hmac.compare_digest(request.form.get("password", "").encode(), password.encode()):
+            failures.pop(address, None)
+            session["edit_until"] = time.time() + EDIT_MINUTES * 60
+            log.info("edit mode on for %s", address)
+        else:
+            failures[address] = tries + 1, time.time()
+            log.warning("wrong edit password from %s", address)
+            flash("Wrong password.", "error")
+        return redirect(back)
+
+    @app.post("/edit/stop")
+    def stop_editing():
+        session.pop("edit_until", None)
+        return redirect(url_for("home"))
 
     @app.template_filter("when")
     def when(ts):
@@ -89,6 +142,7 @@ def create_app(config, scanner, store):
         hosts = [host_state(p) for p in plcs]
         return {"cfg": config.data, "store": store, "workers": scanner.workers, "status": scanner.status,
                 "host_state": host_state, "scan_state": scan_state, "types": list(SIZES), "now": now(),
+                "edit_mode": editing(),
                 "totals": {s: hosts.count(s) for s in ("UP", "DOWN", "PENDING", "DISABLED")},
                 "tag_count": sum(len(p["tags"]) for p in plcs)}
 
@@ -99,6 +153,7 @@ def create_app(config, scanner, store):
             flash(str(e), "error")
             return False
         scanner.sync()
+        log.info("%s: %s", request.remote_addr, message)
         flash(message, "ok")
         return True
 
@@ -120,7 +175,7 @@ def create_app(config, scanner, store):
             try:
                 reports[period] = latest, store.runs(start)
             except psycopg2.Error:
-                logging.getLogger("app").exception("status report failed")
+                log.exception("status report failed")
         runs = reports.get(period, (None, None))[1]
         report = {p["name"]: availability((runs or {}).get(p["name"], []), start, end) for p in config.data["plcs"]}
         # Real changes only: coming back unchanged after a gap in the data is not an event.
@@ -238,7 +293,7 @@ def main():
     scanner = Scanner(config, store)
     scanner.start()
     from waitress import serve
-    serve(create_app(config, scanner, store),
+    serve(create_app(config, scanner, store, os.environ.get("EDIT_PASSWORD", "")),
           host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 8080)), threads=8)
 
 

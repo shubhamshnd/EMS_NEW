@@ -11,7 +11,10 @@ body { margin: 0; display: flex; flex-direction: column; background: var(--windo
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 h1, h2, p { margin: 0; font-size: inherit; }
-nav { padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+nav form { display: flex; align-items: center; gap: 8px; }
+fieldset { display: contents; }
+input:disabled, select:disabled { background: var(--chrome); color: var(--text); opacity: 1; }
 nav a { font-size: 14px; font-weight: 600; color: var(--text); }
 main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; }
 footer { display: flex; gap: 20px; padding: 4px 12px; background: var(--chrome); border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
@@ -106,7 +109,9 @@ dialog .buttons { justify-content: flex-end; } dialog .buttons .danger { margin-
 .notice.ok { background: #e6f5ea; border-color: #9fd0ac; } .notice.error { background: #fdeceb; border-color: #e5a29d; }
 dialog { width: 360px; padding: 14px; border: 1px solid #8a96a3; border-radius: 4px; box-shadow: 0 6px 24px #0003; }
 dialog::backdrop { background: #0002; }
-dialog p { margin-bottom: 12px; }
+dialog p, dialog h2 { margin-bottom: 12px; }
+dialog label { display: block; margin-bottom: 4px; color: var(--muted); }
+dialog .buttons { margin-top: 14px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 @media (max-width: 900px) {

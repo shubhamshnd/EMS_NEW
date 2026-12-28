@@ -10,7 +10,7 @@ from pathlib import Path
 from snap7.server import Server
 from snap7.type import SrvArea
 
-from app import create_app
+from app import OPEN_POSTS, create_app
 import scanner as scanner_module
 from config import Config, clean_times, find
 from scanner import Scanner, Worker, decode, next_capture, now, plan
@@ -58,9 +58,24 @@ def test_app(path):
     store.record_status = lambda rows: {}
     scanner = Scanner(config, store)
     scanner.start()
-    web = create_app(config, scanner, store).test_client()
+    app = create_app(config, scanner, store, "s3cret ü")
+    web, viewer = app.test_client(), app.test_client()
     try:
         plc = {"name": "SIM", "ip": "127.0.0.1", "port": PORT, "rack": 0, "slot": 1, "enabled": "on"}
+        for url in [r.rule for r in app.url_map.iter_rules() if "POST" in r.methods and r.endpoint not in OPEN_POSTS]:
+            assert viewer.post(url, data=plc).status_code == 302
+            assert not config.data["plcs"], f"{url} changed the configuration without edit mode"
+        assert "Not saved" in viewer.get("/configure/plcs").text
+        web.post("/edit", data={"password": "wrong"})
+        web.post("/configure/plcs", data=plc)
+        assert not config.data["plcs"]
+        for bad in ("//evil.example", "/\\evil.example", "http://evil.example"):
+            assert web.post("/edit", data={"password": "s3cret ü", "next": bad}).location == "/"
+        assert "Stop editing" in web.get("/").text and "Stop editing" not in viewer.get("/").text
+        for _ in range(5):
+            viewer.post("/edit", data={"password": "guess"}, environ_base={"REMOTE_ADDR": "10.0.0.9"})
+        viewer.post("/edit", data={"password": "s3cret ü"}, environ_base={"REMOTE_ADDR": "10.0.0.9"})
+        assert "Stop editing" not in viewer.get("/").text, "locked out after 5 wrong passwords"
         assert web.post("/configure/plcs", data=plc).status_code == 302
         assert web.post("/configure/plcs", data=plc).status_code == 400, "duplicate PLC"
         assert web.post("/configure/plcs", data=plc | {"name": "X", "ip": "nope"}).status_code == 400
@@ -98,6 +113,12 @@ def test_app(path):
         assert not find(Config(path).data["plcs"][0]["tags"], "tag_name", "LOST")
         web.post("/configure/plcs/delete?plc=SIM")
         assert not config.data["plcs"] and not scanner.workers
+        web.post("/edit/stop")
+        web.post("/configure/plcs", data=plc)
+        assert not config.data["plcs"], "edit mode ended"
+        no_password = create_app(config, scanner, store).test_client()
+        no_password.post("/edit", data={"password": ""})
+        assert "Stop editing" not in no_password.get("/").text, "an empty password must not unlock editing"
     finally:
         server.stop()
 

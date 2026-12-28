@@ -44,6 +44,10 @@ document.addEventListener('submit', e => {
   dialog.showModal();
 });
 
+const login = document.getElementById('login');
+document.getElementById('edit')?.addEventListener('click', () => login.showModal());
+document.getElementById('login-cancel')?.addEventListener('click', () => login.close());
+
 const type = document.getElementById('data-type');
 if (type) {
   const show = () => document.querySelectorAll('[data-for]').forEach(el => {

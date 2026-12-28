@@ -9,7 +9,7 @@
   </div>
 </section>
 <section class="pane">
-  <div class="toolbar"><input type="search" id="filter" placeholder="Filter tags" aria-label="Filter tags"><span id="count">{{ plc.tags | length }} tags</span><a class="button" href="{{ url_for('tags', plc=plc.name) }}">New tag</a></div>
+  <div class="toolbar"><input type="search" id="filter" placeholder="Filter tags" aria-label="Filter tags"><span id="count">{{ plc.tags | length }} tags</span>{% if edit_mode %}<a class="button" href="{{ url_for('tags', plc=plc.name) }}">New tag</a>{% endif %}</div>
   <div data-live="error">{% if w and w.error %}<p class="notice error">{{ w.error }}</p>{% endif %}</div>
   <div class="grid" id="tags">
     <table>
@@ -27,24 +27,28 @@
           </td>
         </tr>
       {% else %}
-        <tr><td colspan="4">No tags yet. Fill in the form to add the first one.</td></tr>
+        <tr><td colspan="4">No tags yet. Turn on edit mode to add the first one.</td></tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
 </section>
 <aside class="pane">
-  <h2 class="bar">{{ tag.tag_name if tag else "New tag" }}</h2>
+  <h2 class="bar">{{ tag.tag_name if tag else "New tag" if edit_mode else "Properties" }}</h2>
+  {% if not tag and not edit_mode %}<p class="empty">Select a tag to see its settings.</p>{% else %}
   <form class="properties" method="post" action="{{ url_for('save_tag', plc=plc.name, tag=tag.tag_name if tag else none) }}">
+    <fieldset {{ 'disabled' if not edit_mode }}>
     {% if not tag %}<label for="tag_name">Tag name</label><input id="tag_name" name="tag_name" value="{{ form.tag_name }}" maxlength="100" required>{% endif %}
     <label for="db">DB number</label><input id="db" name="db_number" type="number" min="1" max="65535" value="{{ form.db_number }}" required>
     <label for="data-type">Data type</label><select name="data_type" id="data-type">{% for t in types %}<option {{ 'selected' if t == (form.data_type or 'real') }}>{{ t }}</option>{% endfor %}</select>
     <label for="offset" data-for="number">Offset</label><input id="offset" data-for="number" name="offset" type="number" min="0" max="65535" value="{{ form.offset }}">
     <label for="byte" data-for="bool">Byte</label><input id="byte" data-for="bool" name="byte" type="number" min="0" max="65535" value="{{ form.byte }}">
     <label for="bit" data-for="bool">Bit</label><input id="bit" data-for="bool" name="bit" type="number" min="0" max="7" value="{{ form.bit }}">
-    <div class="buttons"><button class="primary">{{ "Save" if tag else "Add tag" }}</button>{% if tag %}<button class="danger" form="remove">Remove</button>{% endif %}</div>
+    {% if edit_mode %}<div class="buttons"><button class="primary">{{ "Save" if tag else "Add tag" }}</button>{% if tag %}<button class="danger" form="remove">Remove</button>{% endif %}</div>{% endif %}
+    </fieldset>
   </form>
-  {% if tag %}<form id="remove" method="post" action="{{ url_for('delete_tag', plc=plc.name, tag=tag.tag_name) }}" data-confirm="Remove tag {{ tag.tag_name }}? Stored history is kept."></form>{% endif %}
+  {% if tag and edit_mode %}<form id="remove" method="post" action="{{ url_for('delete_tag', plc=plc.name, tag=tag.tag_name) }}" data-confirm="Remove tag {{ tag.tag_name }}? Stored history is kept."></form>{% endif %}
+  {% endif %}
 </aside>
 {% endif %}
 {% endblock %}

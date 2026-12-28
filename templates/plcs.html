@@ -1,7 +1,7 @@
 {% extends "configure.html" %}
 {% block panes %}
 <section class="pane">
-  <div class="toolbar"><span>{{ cfg.plcs | length }} PLCs</span><a class="button" href="{{ url_for('plcs') }}">New PLC</a></div>
+  <div class="toolbar"><span>{{ cfg.plcs | length }} PLCs</span>{% if edit_mode %}<a class="button" href="{{ url_for('plcs') }}">New PLC</a>{% endif %}</div>
   <div class="grid" id="plcs">
     <table>
       <thead><tr><th>Name</th><th>IP address</th><th class="n">Rack</th><th class="n">Slot</th><th class="n">Port</th><th class="n">Scan every</th><th class="n">Tags</th><th>Enabled</th><th>Status</th></tr></thead>
@@ -15,15 +15,17 @@
           <td data-live="state:{{ p.name }}"><span class="badge {{ host_state(p) }}">{{ host_state(p) }}</span></td>
         </tr>
       {% else %}
-        <tr><td colspan="9">No PLCs yet. Fill in the form to add the first one.</td></tr>
+        <tr><td colspan="9">No PLCs yet. Turn on edit mode to add the first one.</td></tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
 </section>
 <aside class="pane">
-  <h2 class="bar">{{ plc.name if plc else "New PLC" }}</h2>
+  <h2 class="bar">{{ plc.name if plc else "New PLC" if edit_mode else "Properties" }}</h2>
+  {% if not plc and not edit_mode %}<p class="empty">Select a PLC to see its settings.</p>{% else %}
   <form class="properties" method="post" action="{{ url_for('save_plc', plc=plc.name if plc else none) }}">
+    <fieldset {{ 'disabled' if not edit_mode }}>
     {% if not plc %}<label for="name">Name</label><input id="name" name="name" value="{{ form.name }}" maxlength="100" required>{% endif %}
     <label for="ip">IP address</label><input id="ip" name="ip" value="{{ form.ip }}" required>
     <label for="rack">Rack</label><input id="rack" name="rack" type="number" min="0" max="7" value="{{ form.rack }}" required>
@@ -31,8 +33,10 @@
     <label for="port">Port</label><input id="port" name="port" type="number" min="1" max="65535" value="{{ form.port }}" placeholder="102">
     <label for="scan">Scan every (s)</label><input id="scan" name="scan_interval" type="number" min="0.5" max="86400" step="any" value="{{ form.scan_interval | value }}" placeholder="{{ '%g' % cfg.scan_interval }} (default)">
     <label for="enabled">Enabled</label><input id="enabled" name="enabled" type="checkbox" {{ 'checked' if form.enabled }}>
-    <div class="buttons"><button class="primary">{{ "Save" if plc else "Add PLC" }}</button>{% if plc %}<a class="button" href="{{ url_for('tags', plc=plc.name) }}">Show tags</a><button class="danger" form="remove">Remove</button>{% endif %}</div>
+    <div class="buttons">{% if edit_mode %}<button class="primary">{{ "Save" if plc else "Add PLC" }}</button>{% endif %}{% if plc %}<a class="button" href="{{ url_for('tags', plc=plc.name) }}">Show tags</a>{% if edit_mode %}<button class="danger" form="remove">Remove</button>{% endif %}{% endif %}</div>
+    </fieldset>
   </form>
-  {% if plc %}<form id="remove" method="post" action="{{ url_for('delete_plc', plc=plc.name) }}" data-confirm="Remove {{ plc.name }} and its {{ plc.tags | length }} tags? Stored history is kept."></form>{% endif %}
+  {% if plc and edit_mode %}<form id="remove" method="post" action="{{ url_for('delete_plc', plc=plc.name) }}" data-confirm="Remove {{ plc.name }} and its {{ plc.tags | length }} tags? Stored history is kept."></form>{% endif %}
+  {% endif %}
 </aside>
 {% endblock %}
