@@ -45,7 +45,10 @@ def create_app(config, scanner, store):
 
     @app.template_filter("value")
     def value(v):
-        return f"{v:.7g}" if isinstance(v, float) else v
+        if not isinstance(v, float):
+            return v
+        # Whole numbers for large counters instead of 1.2e+07; noise such as 1e-16 shows as 0.
+        return f"{v:.0f}" if abs(v) >= 1e6 else f"{round(v, 6) + 0.0:.7g}"
 
     @app.template_filter("duration")
     def duration(seconds):
