@@ -47,8 +47,12 @@ def create_app(config, scanner, store):
     def value(v):
         if not isinstance(v, float):
             return v
-        # Whole numbers for large counters instead of 1.2e+07; noise such as 1e-16 shows as 0.
-        return f"{v:.0f}" if abs(v) >= 1e6 else f"{round(v, 6) + 0.0:.7g}"
+        # Never scientific notation: large counters in full, and noise such as 1e-16 as 0.
+        # A PLC REAL carries 7 digits, so more would only show rounding noise (202259.90625).
+        if abs(v) >= 1e6:
+            return f"{v:.0f}"
+        text = f"{float(f'{v:.7g}'):.6f}".rstrip("0").rstrip(".")
+        return "0" if text == "-0" else text
 
     @app.template_filter("duration")
     def duration(seconds):

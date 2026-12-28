@@ -171,6 +171,16 @@ def test_capture():
             server.stop()
 
 
+def test_value_display():
+    show = create_app(None, None, None).jinja_env.filters["value"]
+    real = lambda v: struct.unpack(">f", struct.pack(">f", v))[0]  # what a PLC REAL really holds
+    for v, text in ((9.999802e-17, "0"), (-3.9e-16, "0"), (0.00001, "0.00001"), (0.0, "0"), (12443983, "12443983"),
+                    (1618135, "1618135"), (999999.9, "999999.9"), (202259.9, "202259.9"), (100, "100"), (2.6, "2.6"),
+                    (-0.892, "-0.892")):
+        assert show(real(v)) == text, (v, show(real(v)))
+    assert show(7) == 7
+
+
 def test_buffer_limit():
     store = Store()
     store.MAX_BUFFERED = 5
@@ -184,6 +194,7 @@ if __name__ == "__main__":
     try:
         test_shipped_config(Path(__file__).with_name("historian_config.json"))
         test_decode()
+        test_value_display()
         test_availability()
         test_next_capture()
         test_capture()
