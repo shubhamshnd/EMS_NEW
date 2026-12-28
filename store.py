@@ -5,6 +5,7 @@ import logging
 import threading
 
 import psycopg2
+import psycopg2.extras
 
 log = logging.getLogger("store")
 
@@ -18,6 +19,11 @@ CREATE TABLE IF NOT EXISTS status_log (
     ts timestamptz NOT NULL, plc text NOT NULL, up boolean NOT NULL, latency_ms real);
 ALTER TABLE status_log ADD COLUMN IF NOT EXISTS valid_s real NOT NULL DEFAULT 300;
 CREATE INDEX IF NOT EXISTS status_log_plc_ts ON status_log (plc, ts);
+CREATE TABLE IF NOT EXISTS captures (
+    scheduled timestamptz NOT NULL, tag_id integer NOT NULL, ts timestamptz NOT NULL, value double precision NOT NULL,
+    PRIMARY KEY (scheduled, tag_id));
+CREATE OR REPLACE VIEW captured AS
+    SELECT c.scheduled, c.ts, t.plc, t.name AS tag, c.value FROM captures c JOIN tags t ON t.id = c.tag_id;
 CREATE OR REPLACE VIEW history AS
     SELECT s.ts, t.plc, t.name AS tag, s.value FROM samples s JOIN tags t ON t.id = s.tag_id;
 """
@@ -72,6 +78,9 @@ class Store(threading.Thread):
     def __init__(self):
         super().__init__(daemon=True, name="store")
         self.queue = collections.deque()  # (ts, plc, [(tag, value), ...])
+        # Kept apart from the ordinary samples so that a long outage never discards a scheduled capture.
+        self.captures = collections.deque()  # (scheduled, ts, plc, [(tag, value), ...])
+        self.last_capture = {}  # plc -> (scheduled, ts or None if missed, number of tags)
         self.lock = threading.Lock()
         self.buffered = self.dropped = 0
         self.error = "Connecting"
@@ -88,6 +97,10 @@ class Store(threading.Thread):
                 n = len(self.queue.popleft()[2])
                 self.buffered -= n
                 self.dropped += n
+
+    def add_capture(self, scheduled, ts, plc, values):
+        self.captures.append((scheduled, ts, plc, values))
+        self.last_capture[plc] = scheduled, ts, len(values)
 
     def run(self):
         while not self.stop.wait(5 if self.error else 1):
@@ -123,15 +136,29 @@ class Store(threading.Thread):
                 raise
             with self.lock:
                 self.buffered -= sum(len(b[2]) for b in batch)
+        while self.captures:
+            self.write_capture(*self.captures[0])
+            self.captures.popleft()
         with self.conn, self.conn.cursor() as c:
             c.execute("SELECT 1")  # notice a lost database even when nothing is being scanned
 
+    def learn_ids(self, c, keys):
+        for key in keys - self.ids.keys():
+            c.execute("INSERT INTO tags (plc, name) VALUES (%s, %s) ON CONFLICT DO NOTHING", key)
+            c.execute("SELECT id FROM tags WHERE plc = %s AND name = %s", key)
+            self.ids[key] = c.fetchone()[0]
+
+    def write_capture(self, scheduled, ts, plc, values):
+        with self.conn, self.conn.cursor() as c:
+            self.learn_ids(c, {(plc, tag) for tag, _ in values})
+            # The first capture wins, so a restart shortly after the scheduled time cannot replace it with a later one.
+            psycopg2.extras.execute_values(
+                c, "INSERT INTO captures (scheduled, ts, tag_id, value) VALUES %s ON CONFLICT DO NOTHING",
+                [(scheduled, ts, self.ids[plc, tag], value) for tag, value in values], page_size=1000)
+
     def write(self, batch):
         with self.conn, self.conn.cursor() as c:
-            for key in {(plc, tag) for _, plc, values in batch for tag, _ in values} - self.ids.keys():
-                c.execute("INSERT INTO tags (plc, name) VALUES (%s, %s) ON CONFLICT DO NOTHING", key)
-                c.execute("SELECT id FROM tags WHERE plc = %s AND name = %s", key)
-                self.ids[key] = c.fetchone()[0]
+            self.learn_ids(c, {(plc, tag) for _, plc, values in batch for tag, _ in values})
             c.copy_expert(
                 "COPY samples (ts, tag_id, value) FROM STDIN",
                 io.StringIO("".join(

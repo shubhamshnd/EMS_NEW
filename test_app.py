@@ -11,8 +11,9 @@ from snap7.server import Server
 from snap7.type import SrvArea
 
 from app import create_app
-from config import Config, find
-from scanner import Scanner, decode, plan
+import scanner as scanner_module
+from config import Config, clean_times, find
+from scanner import Scanner, Worker, decode, next_capture, now, plan
 from store import Store, availability
 
 PORT = 11102
@@ -90,7 +91,8 @@ def test_app(path):
 
         assert web.post("/configure/timing", data={"scan_interval": 2, "status_check_minutes": 0}).status_code == 400
         assert config.data["scan_interval"] == 0.5, "invalid settings must change nothing"
-        web.post("/configure/timing", data={"scan_interval": 2, "status_check_minutes": 10})
+        web.post("/configure/timing", data={"scan_interval": 2, "status_check_minutes": 10, "capture_times": ["06:00", "00:00", ""]})
+        assert Config(path).data["capture_times"] == ["00:00", "06:00"]
         assert Config(path).data["status_check_minutes"] == 10
         web.post("/configure/tags/delete?plc=SIM&tag=LOST")
         assert not find(Config(path).data["plcs"][0]["tags"], "tag_name", "LOST")
@@ -110,6 +112,65 @@ def test_availability():
     assert availability([], t, at(1))["uptime"] is None
 
 
+def test_next_capture():
+    local = lambda *a: datetime(*a).astimezone()
+    times = clean_times(["18:30", "00:00", " 0:00 ", ""])
+    assert times == ["00:00", "18:30"]
+    assert next_capture(times, local(2026, 12, 31, 18, 30)) == local(2027, 1, 1)
+    assert next_capture(times, local(2026, 12, 31, 0, 0)) == local(2026, 12, 31, 18, 30)
+    assert next_capture(["00:00"], local(2026, 12, 31, 23, 59, 59)) == local(2027, 1, 1)
+    assert next_capture([], now()) is None
+    try:
+        clean_times(["24:00"])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("24:00 accepted")
+
+
+def test_capture():
+    """Captured on time between two far-apart scans; and taken late, once, when the PLC returns."""
+    plc = {"name": "CAP", "ip": "127.0.0.1", "port": PORT + 1, "rack": 0, "slot": 1,
+           "tags": [{"tag_name": "A", "db_number": 1, "offset": 0, "data_type": "real"}]}
+    real, retry = scanner_module.next_capture, scanner_module.CAPTURE_RETRY_SECONDS
+    scanner_module.CAPTURE_RETRY_SECONDS = 0.5
+    server = worker = None
+    try:
+        for plc_is_up in (True, False):
+            store, at = Store(), now() + timedelta(seconds=2)
+            scanner_module.next_capture = lambda times, after: at if after < at else None
+
+            def serve():
+                s = Server(log=False)
+                s.register_area(SrvArea.DB, 1, bytearray(struct.pack(">f", 7.5)))
+                s.start(plc["port"])
+                return s
+
+            server = serve() if plc_is_up else None
+            worker = Worker(plc, 3600, store, ["00:00"])
+            worker.start()
+            if not plc_is_up:
+                time.sleep(3)
+                assert not store.captures
+                server = serve()
+            wait_for(lambda: store.captures, 15)
+            time.sleep(1)
+            assert len(store.captures) == 1
+            scheduled, ts, name, values = store.captures[0]
+            assert (scheduled, name, values) == (at, "CAP", [("A", 7.5)])
+            late = (ts - at).total_seconds()
+            assert 0 <= late < 0.25 if plc_is_up else late > 0.5, late
+            worker.stop.set()
+            worker.join(10)
+            server.stop()
+    finally:
+        scanner_module.next_capture, scanner_module.CAPTURE_RETRY_SECONDS = real, retry
+        if worker:
+            worker.stop.set()
+        if server:
+            server.stop()
+
+
 def test_buffer_limit():
     store = Store()
     store.MAX_BUFFERED = 5
@@ -124,6 +185,8 @@ if __name__ == "__main__":
         test_shipped_config(Path(__file__).with_name("historian_config.json"))
         test_decode()
         test_availability()
+        test_next_capture()
+        test_capture()
         test_buffer_limit()
         test_app(tmp / "config.json")
     finally:

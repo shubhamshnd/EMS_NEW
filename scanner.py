@@ -7,7 +7,7 @@ import struct
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import snap7
 
@@ -20,10 +20,22 @@ FORMATS = {"int": ">h", "word": ">H", "dint": ">i", "dword": ">I", "real": ">f"}
 MAX_BLOCK = 200  # bytes; fits one request at the smallest S7 PDU (240)
 MAX_GAP = 32  # unused bytes worth reading to save a round trip
 RECONNECT_SECONDS = 10
+CAPTURE_RETRY_SECONDS = 5
+CAPTURE_GRACE_SECONDS = 15 * 60  # keep trying this long after the scheduled time, then report it missed
+CAPTURE_WARMUP_SECONDS = 10  # prove the connection works shortly before a capture
+CAPTURE_HOLD_SECONDS = 1  # start no ordinary scan this close to a capture
 
 
 def now():
     return datetime.now(timezone.utc)
+
+
+def next_capture(times, after):
+    """First moment later than `after` when the server's clock shows one of the HH:MM times; None without times."""
+    today = after.astimezone().replace(tzinfo=None, hour=0, minute=0, second=0, microsecond=0)
+    moments = [(today + timedelta(days=d, hours=int(t[:2]), minutes=int(t[3:]))).astimezone()
+               for d in (0, 1, 2) for t in times]
+    return min((m for m in moments if m > after), default=None)
 
 
 def start_of(tag):
@@ -55,9 +67,9 @@ def decode(tag, data, base):
 
 
 class Worker(threading.Thread):
-    def __init__(self, plc, interval, store):
+    def __init__(self, plc, interval, store, times=()):
         super().__init__(daemon=True, name=f"scan-{plc['name']}")
-        self.plc, self.interval, self.store = plc, interval, store
+        self.plc, self.interval, self.store, self.times_of_day = plc, interval, store, times
         self.blocks = plan(plc["tags"])
         self.stop = threading.Event()
         self.client = snap7.Client()
@@ -67,7 +79,8 @@ class Worker(threading.Thread):
         self.values = {}  # tag -> value
         self.tag_errors = {}  # tag -> message
 
-    def scan(self):
+    def scan(self, scheduled=None, keep=True):
+        """Read every tag. `scheduled` marks a capture; keep=False only exercises the connection."""
         if not self.client.get_connected():
             self.client.connect(self.plc["ip"], self.plc["rack"], self.plc["slot"], self.plc.get("port", 102))
         ts, began = now(), time.perf_counter()
@@ -89,33 +102,76 @@ class Worker(threading.Thread):
                     values[t["tag_name"]] = value
         self.times.append((time.perf_counter() - began) * 1000)
         self.last_scan, self.values, self.tag_errors = ts, values, errors
-        if values:
+        if values and keep:
             self.store.add(ts, self.plc["name"], list(values.items()))
+        if scheduled:
+            self.store.add_capture(scheduled, ts, self.plc["name"], list(values.items()))
+
+    def attempt(self, **how):
+        """scan() with failures recorded instead of raised."""
+        try:
+            self.scan(**how)
+        except Exception as e:
+            if not self.error:
+                log.warning("%s: scan failed: %s", self.plc["name"], e)
+            self.error = str(e) or type(e).__name__
+            self.values, self.tag_errors = {}, {}
+            self.client.disconnect()
+            return False
+        if self.error:
+            log.info("%s: scanning again", self.plc["name"])
+        self.error = None
+        return True
 
     def run(self):
-        due = time.monotonic()
+        due = tried = time.monotonic()
+        # Looking back lets a restart just after the scheduled time still take the capture.
+        capture = next_capture(self.times_of_day, now() - timedelta(seconds=CAPTURE_GRACE_SECONDS))
+        retry = 0  # monotonic time before which a failed capture is not repeated
         try:
-            while not self.stop.wait(max(0, due - time.monotonic())):
-                try:
-                    self.scan()
-                    if self.error:
-                        log.info("%s: scanning again", self.plc["name"])
-                    self.error = None
-                    due += self.interval
-                    late = time.monotonic() - due
-                    if late > 0:  # stay on the time grid instead of bunching up scans
-                        skipped = int(late // self.interval) + 1
-                        self.missed += skipped
-                        due += skipped * self.interval
-                except Exception as e:
-                    if not self.error:
-                        log.warning("%s: scan failed: %s", self.plc["name"], e)
-                    self.error = str(e) or type(e).__name__
-                    self.values, self.tag_errors = {}, {}
-                    self.client.disconnect()
-                    due = time.monotonic() + max(self.interval, RECONNECT_SECONDS)
+            while not self.stop.is_set():
+                clock = time.monotonic()
+                left = (capture - now()).total_seconds() if capture else math.inf
+                if left < -CAPTURE_GRACE_SECONDS:
+                    log.error("%s: capture of %s missed", self.plc["name"], capture)
+                    self.store.last_capture[self.plc["name"]] = capture, None, 0
+                    capture = next_capture(self.times_of_day, capture)
+                elif left <= 0 and clock >= retry:
+                    if self.attempt(scheduled=capture):
+                        capture = next_capture(self.times_of_day, capture)
+                        if due <= clock:
+                            due = self.following(due)
+                    else:
+                        retry = time.monotonic() + CAPTURE_RETRY_SECONDS
+                    tried = time.monotonic()
+                elif 0 < left <= CAPTURE_HOLD_SECONDS:
+                    self.stop.wait(left)
+                elif left <= 0 and self.error:  # a failed capture is being retried; that covers ordinary scans too
+                    self.stop.wait(retry - clock)
+                elif 0 < left <= CAPTURE_WARMUP_SECONDS and clock - tried > CAPTURE_WARMUP_SECONDS:
+                    self.attempt(keep=False)
+                    tried = time.monotonic()
+                elif clock >= due:
+                    if self.attempt():
+                        due = self.following(due)
+                    else:
+                        due = time.monotonic() + max(self.interval, RECONNECT_SECONDS)
+                    tried = time.monotonic()
+                else:
+                    # Short waits, because the server's clock may be corrected while we sleep.
+                    self.stop.wait(max(0, min(due - clock, left - CAPTURE_HOLD_SECONDS if left > 0 else 5, 5)))
         finally:
             self.client.disconnect()
+
+    def following(self, due):
+        """Next scan on the time grid; scans that could not keep up are counted instead of bunched up."""
+        due += self.interval
+        late = time.monotonic() - due
+        if late > 0:
+            skipped = int(late // self.interval) + 1
+            self.missed += skipped
+            due += skipped * self.interval
+        return due
 
 
 def reachable(plc):
@@ -144,15 +200,15 @@ class Scanner:
         """Start, stop or restart only the workers whose configuration changed."""
         with self.lock:
             cfg = self.config.data
-            want = {p["name"]: (p, p.get("scan_interval", cfg["scan_interval"]))
+            want = {p["name"]: (p, p.get("scan_interval", cfg["scan_interval"]), cfg["capture_times"])
                     for p in cfg["plcs"] if p["enabled"]}
             for name, w in list(self.workers.items()):
-                if want.get(name) != (w.plc, w.interval):
+                if want.get(name) != (w.plc, w.interval, w.times_of_day):
                     w.stop.set()
                     del self.workers[name]
-            for name, (plc, interval) in want.items():
+            for name, (plc, interval, times) in want.items():
                 if name not in self.workers:
-                    self.workers[name] = w = Worker(plc, interval, self.store)
+                    self.workers[name] = w = Worker(plc, interval, self.store, times)
                     w.start()
         self.wake.set()
 

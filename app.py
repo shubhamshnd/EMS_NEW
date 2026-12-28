@@ -210,6 +210,7 @@ def create_app(config, scanner, store):
     @app.post("/configure/timing")
     def save_timing():
         fields = {k: request.form.get(k) for k in ("scan_interval", "status_check_minutes")}
+        fields["capture_times"] = [t for t in request.form.getlist("capture_times") if t.strip()]
         if save(lambda c: c.update(fields), "Timing saved."):
             return redirect(url_for("timing"))
         return render_template("timing.html", tab="timing", form=fields), 400

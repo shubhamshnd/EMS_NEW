@@ -5,6 +5,7 @@ import json
 import os
 import re
 import threading
+from datetime import datetime
 
 SIZES = {"bool": 1, "int": 2, "word": 2, "dint": 4, "dword": 4, "real": 4}
 NAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_ .()-]{0,99}")
@@ -25,6 +26,13 @@ def name(value, label):
     if not NAME.fullmatch(value):
         raise ValueError(f"{label} {value!r} is not valid: use letters, digits, spaces and _ . ( ) -")
     return value
+
+
+def clean_times(times):
+    try:
+        return sorted({datetime.strptime(t.strip(), "%H:%M").strftime("%H:%M") for t in times if t.strip()})
+    except (AttributeError, ValueError):
+        raise ValueError("Capture times must look like 00:00 or 18:30.") from None
 
 
 def clean_tag(t):
@@ -66,6 +74,7 @@ def clean(raw):
     cfg = {
         "scan_interval": number(raw.get("scan_interval", 5), "Scan interval", 0.5, 86400, float),
         "status_check_minutes": number(raw.get("status_check_minutes", 5), "Status check", 0.5, 1440, float),
+        "capture_times": clean_times(raw.get("capture_times", ["00:00"])),
         "plcs": [],
     }
     seen = set()
