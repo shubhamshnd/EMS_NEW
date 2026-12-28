@@ -34,7 +34,8 @@ page uses plain HTTP, so use a password you use nowhere else.
 
 ## How it behaves
 
-- `historian_config.json` holds all PLCs, tags and timing. The web page edits this file. After editing it by hand,
+- `historian_config.json` holds all PLCs, tags and timing. The web page edits this file. It is not in git, so pulling
+  never touches it; back it up yourself. If it is missing, the app starts from `historian_config.example.json`. After editing it by hand,
   restart the task.
 - Each PLC is scanned independently, so a dead PLC does not delay the others. It is retried every 10 seconds, or at
   its scan interval if that is longer.
@@ -50,6 +51,9 @@ page uses plain HTTP, so use a password you use nowhere else.
 
 ## Reading the data
 
+In the app: Configure > Tags, then click a tag to see its history. "Captures" shows the values taken at the capture
+times and the change since the previous one. With SQL:
+
 ```sql
 SELECT ts, value FROM history
 WHERE plc = 'PLC1_SS1' AND tag = 'HT_INCOMER1_KWH' AND ts > now() - interval '1 day' ORDER BY ts;
@@ -63,8 +67,8 @@ SELECT plc, tag, value, ts FROM captured WHERE scheduled = date_trunc('day', now
 
 ## Disk space
 
-1,116 tags every 5 seconds is about 19 million rows, or 1.5 GB, per day. Nothing is deleted automatically. Increase
-the scan interval (60 s needs about 130 MB per day), or install TimescaleDB and run `timescale.sql` to compress older
+1,116 tags every 5 seconds is about 19 million rows, or 2.3 GB, per day. Nothing is deleted automatically. Increase
+the scan interval (60 s needs about 190 MB per day), or install TimescaleDB and run `timescale.sql` to compress older
 data.
 
 ## Test

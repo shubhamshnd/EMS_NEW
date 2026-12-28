@@ -1,0 +1,13 @@
+{% if failed %}<p class="empty">The history could not be read from the database. It may be down or busy.</p>
+{% elif not rows %}<p class="empty">{{ "No captures of this tag yet. They are taken at the times set on the Timing tab." if captures else "Nothing stored for this tag in this period." }}</p>
+{% else %}
+<div class="chart" id="chart" role="img" aria-label="Line chart; the values are in the table beside it"></div>
+<div class="grid" id="readings">
+  <table>
+    <thead><tr><th>{{ "Captured for" if captures else "Time" }}</th><th class="n">Value</th>{% if captures %}<th class="n">Change</th>{% endif %}</tr></thead>
+    <tbody>{% for r in rows %}<tr><td>{{ r[0] | when }}</td><td class="n">{{ r[1] | value }}</td>{% if captures %}<td class="n">{{ "–" if r[2] is none else r[2] | value }}</td>{% endif %}</tr>{% endfor %}</tbody>
+  </table>
+  {% if not captures and rows | length == 200 %}<p class="empty">Latest 200 readings</p>{% endif %}
+</div>
+<script type="application/json" id="chart-data">{{ chart | tojson }}</script>
+{% endif %}

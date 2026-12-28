@@ -1,5 +1,6 @@
 """PostgreSQL storage. Connection settings come from the standard PG* environment variables."""
 import collections
+import contextlib
 import io
 import logging
 import threading
@@ -10,11 +11,16 @@ import psycopg2.extras
 log = logging.getLogger("store")
 
 SCHEMA = """
+SELECT pg_advisory_xact_lock(817102);  -- two connections must not create the same things at once
 CREATE TABLE IF NOT EXISTS tags (
     id serial PRIMARY KEY, plc text NOT NULL, name text NOT NULL, UNIQUE (plc, name));
 CREATE TABLE IF NOT EXISTS samples (
     ts timestamptz NOT NULL, tag_id integer NOT NULL, value double precision NOT NULL);
-CREATE INDEX IF NOT EXISTS samples_tag_ts ON samples (tag_id, ts);
+-- Holding the value in the index lets a tag's history be read without visiting the table; the vacuum setting keeps
+-- that true for recent rows.
+CREATE INDEX IF NOT EXISTS samples_history ON samples (tag_id, ts) INCLUDE (value);
+DROP INDEX IF EXISTS samples_tag_ts;
+ALTER TABLE samples SET (autovacuum_vacuum_insert_scale_factor = 0, autovacuum_vacuum_insert_threshold = 500000);
 CREATE TABLE IF NOT EXISTS status_log (
     ts timestamptz NOT NULL, plc text NOT NULL, up boolean NOT NULL, latency_ms real);
 ALTER TABLE status_log ADD COLUMN IF NOT EXISTS valid_s real NOT NULL DEFAULT 300;
@@ -47,6 +53,15 @@ WITH checks AS (
 )
 SELECT plc, up, min(ts), max(until) FROM numbered GROUP BY plc, run, up ORDER BY plc, min(ts)
 """
+
+
+TAG = "(SELECT id FROM tags WHERE plc = %(plc)s AND name = %(tag)s)"
+TREND = f"""
+SELECT min(ts), min(value), avg(value), max(value) FROM samples
+WHERE tag_id = {TAG} AND ts > %(start)s GROUP BY floor(extract(epoch FROM ts) / %(bucket)s) ORDER BY 1
+"""
+LATEST = f"SELECT ts, value FROM samples WHERE tag_id = {TAG} AND ts > %(start)s ORDER BY ts DESC LIMIT 200"
+CAPTURED = f"SELECT scheduled, value FROM captures WHERE tag_id = {TAG} ORDER BY scheduled DESC LIMIT 400"
 
 
 def availability(runs, start, end):
@@ -86,6 +101,7 @@ class Store(threading.Thread):
         self.error = "Connecting"
         self.ids = {}
         self.conn = None
+        self.prepared = False
         self.status_rows = collections.deque(maxlen=100_000)
         self.stop = threading.Event()
 
@@ -116,13 +132,14 @@ class Store(threading.Thread):
     def disconnect(self):
         if self.conn:
             self.conn.close()
-        self.conn, self.ids = None, {}
+        self.conn, self.ids, self.prepared = None, {}, False
 
     def flush(self):
         if not self.conn:
             self.conn = psycopg2.connect("", connect_timeout=5, application_name="ems")
             with self.conn, self.conn.cursor() as c:
                 c.execute(SCHEMA)
+            self.prepared = True
         while True:
             with self.lock:
                 batch = [self.queue.popleft() for _ in range(min(500, len(self.queue)))]
@@ -174,7 +191,8 @@ class Store(threading.Thread):
             return {}
         try:
             with conn, conn.cursor() as c:
-                c.execute(SCHEMA)
+                if not self.prepared:
+                    c.execute(SCHEMA)
                 c.executemany("INSERT INTO status_log (ts, plc, up, latency_ms, valid_s) VALUES (%s, %s, %s, %s, %s)", list(self.status_rows))
                 out = {}
                 for _, plc, up, _, _ in rows:
@@ -188,15 +206,36 @@ class Store(threading.Thread):
         finally:
             conn.close()
 
-    def runs(self, start):
-        """{plc: [(up, from, to)]} since start. Raises psycopg2.Error when the database is unavailable."""
-        conn = psycopg2.connect("", connect_timeout=5, application_name="ems-report")
+    @contextlib.contextmanager
+    def reading(self):
+        """Cursor for a page. Raises psycopg2.Error when the database is unavailable or takes too long."""
+        conn = psycopg2.connect("", connect_timeout=5, application_name="ems-view", options="-c statement_timeout=20000")
         try:
             with conn, conn.cursor() as c:
-                c.execute(RUNS, (start,))
-                out = {}
-                for plc, up, a, b in c:
-                    out.setdefault(plc, []).append((up, a, b))
-                return out
+                yield c
         finally:
             conn.close()
+
+    def runs(self, start):
+        """{plc: [(up, from, to)]} since start."""
+        with self.reading() as c:
+            c.execute(RUNS, (start,))
+            out = {}
+            for plc, up, a, b in c:
+                out.setdefault(plc, []).append((up, a, b))
+            return out
+
+    def trend(self, plc, tag, start, bucket):
+        """([(time, lowest, average, highest)] per bucket of seconds, [(time, value)] newest first)."""
+        args = {"plc": plc, "tag": tag, "start": start, "bucket": bucket}
+        with self.reading() as c:
+            c.execute(TREND, args)
+            points = c.fetchall()
+            c.execute(LATEST, args)
+            return points, c.fetchall()
+
+    def captured(self, plc, tag):
+        """[(scheduled, value)] newest first."""
+        with self.reading() as c:
+            c.execute(CAPTURED, {"plc": plc, "tag": tag})
+            return c.fetchall()

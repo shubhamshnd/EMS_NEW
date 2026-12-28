@@ -2,6 +2,7 @@ import hmac
 import logging
 import logging.handlers
 import os
+import shutil
 import time
 from datetime import timedelta
 from pathlib import Path
@@ -15,6 +16,10 @@ from scanner import Scanner, now
 from store import Store, availability
 
 BASE = Path(__file__).resolve().parent
+# seconds shown, seconds between axis labels, label format
+HISTORY = {"1h": ("1 hour", 3600, 600, "%H:%M"), "24h": ("24 hours", 86400, 4 * 3600, "%H:%M"),
+           "7d": ("7 days", 7 * 86400, 86400, "%d %b"), "30d": ("30 days", 30 * 86400, 5 * 86400, "%d %b"),
+           "captures": ("Captures", None, None, "%d %b")}
 PERIODS = {"24h": ("Last 24 hours", 1), "7d": ("Last 7 days", 7), "30d": ("Last 30 days", 30)}
 
 
@@ -31,6 +36,17 @@ def load_env(path):
             key, sep, value = line.partition("=")
             if sep and not key.lstrip().startswith("#"):
                 os.environ.setdefault(key.strip(), value.strip())
+
+
+def axis_ticks(start, end, step, label):
+    """[(position 0..1, text)] at round local times, e.g. every 4 hours counted from midnight."""
+    t = start.astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
+    ticks = []
+    while t < end:
+        if t >= start:
+            ticks.append(((t - start) / (end - start), t.astimezone().strftime(label)))
+        t += timedelta(seconds=step)
+    return ticks
 
 
 def create_app(config, scanner, store, password=""):
@@ -141,7 +157,7 @@ def create_app(config, scanner, store, password=""):
         plcs = config.data["plcs"]
         hosts = [host_state(p) for p in plcs]
         return {"cfg": config.data, "store": store, "workers": scanner.workers, "status": scanner.status,
-                "host_state": host_state, "scan_state": scan_state, "types": list(SIZES), "now": now(),
+                "host_state": host_state, "scan_state": scan_state, "types": list(SIZES), "history_ranges": HISTORY, "now": now(),
                 "edit_mode": editing(),
                 "totals": {s: hosts.count(s) for s in ("UP", "DOWN", "PENDING", "DISABLED")},
                 "tag_count": sum(len(p["tags"]) for p in plcs)}
@@ -231,6 +247,38 @@ def create_app(config, scanner, store, password=""):
         tag = find(plc["tags"], "tag_name", request.args.get("tag")) if plc else None
         return render_template("tags.html", tab="tags", plc=plc, tag=tag, form=tag or {})
 
+    @app.get("/history")
+    def history():
+        """Page fragment with the stored values of one tag, loaded by app.js."""
+        plc = selected_plc() or abort(404)
+        tag = find(plc["tags"], "tag_name", request.args.get("tag")) or abort(404)
+        key = request.args.get("range")
+        _, seconds, step, label = HISTORY.get(key) or abort(404)
+        end, names = now(), (plc["name"], tag["tag_name"])
+        try:
+            if seconds:
+                start, bucket = end - timedelta(seconds=seconds), seconds / 360
+                points, rows = store.trend(*names, start, bucket)
+                gap = 3 * max(bucket, plc.get("scan_interval", config.data["scan_interval"]))
+            else:
+                rows = store.captured(*names)
+                points = [(ts, v, v, v) for ts, v in reversed(rows)]
+                start, end = (points[0][0], points[-1][0]) if len(points) > 1 else (end - timedelta(days=1), end)
+                step, gap = max(1, round((end - start).days / 6)) * 86400, float("inf")
+                before = [v for _, v in rows[1:]] + [None]
+                rows = [(ts, v, None if b is None else v - b) for (ts, v), b in zip(rows, before)]
+        except psycopg2.Error:
+            log.exception("history of %s %s failed", *names)
+            return render_template("_history.html", failed=True)
+        drawn, last = [], None
+        for ts, low, mean, high in points:
+            drawn.append({"x": (ts - start) / (end - start), "low": low, "mean": mean, "high": high, "time": when(ts),
+                          "text": value(mean), "range": f"{value(low)} to {value(high)}" if low != high else "",
+                          "gap": bool(last and (ts - last).total_seconds() > gap)})
+            last = ts
+        return render_template("_history.html", rows=rows, captures=not seconds, chart={
+            "points": drawn, "ticks": axis_ticks(start, end, step, label), "step": tag["data_type"] == "bool"})
+
     @app.post("/configure/tags")
     def save_tag():
         plc = selected_plc() or abort(404)
@@ -287,7 +335,11 @@ def main():
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
         handlers=[logging.StreamHandler(), logging.handlers.RotatingFileHandler(
             BASE / "logs" / "app.log", maxBytes=5_000_000, backupCount=5, encoding="utf-8")])
-    config = Config(os.environ.get("EMS_CONFIG", BASE / "historian_config.json"))
+    path = Path(os.environ.get("EMS_CONFIG", BASE / "historian_config.json"))
+    if not path.exists():
+        log.warning("%s not found; starting from historian_config.example.json", path)
+        shutil.copyfile(BASE / "historian_config.example.json", path)
+    config = Config(path)
     store = Store()
     store.start()
     scanner = Scanner(config, store)

@@ -48,7 +48,7 @@ footer .end:not([hidden]) + .end { margin-left: 0; }
 .pane { min-height: 0; display: flex; flex-direction: column; border: 1px solid var(--line); }
 .empty { padding: 12px; }
 
-.grid { flex: 1; min-height: 0; overflow: auto; background: var(--panel); }
+.grid { scroll-padding-top: 26px; flex: 1; min-height: 0; overflow: auto; background: var(--panel); }
 .grid.log { flex: 1 1 0; min-height: 90px; }
 .window > #hosts { flex: 0 1 auto; min-height: 120px; }
 table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
@@ -113,6 +113,22 @@ dialog p, dialog h2 { margin-bottom: 12px; }
 dialog label { display: block; margin-bottom: 4px; color: var(--muted); }
 dialog .buttons { margin-top: 14px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.history { flex: 0 0 44%; min-height: 220px; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.history h2 { overflow-wrap: anywhere; }
+.history .segmented button { border-radius: 0; margin-left: -1px; background: var(--panel); }
+.history .segmented button[aria-pressed=true] { background: var(--select); font-weight: 600; }
+#history-body { flex: 1; min-height: 0; display: flex; }
+#readings { flex: 0 0 270px; border-left: 1px solid var(--line); }
+.chart { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+.chart svg { position: absolute; inset: 0; }
+.chart text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .rule { stroke: var(--hair); }
+.chart .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.chart .band { fill: var(--accent); opacity: .15; }
+.chart .point { fill: var(--accent); stroke: var(--panel); stroke-width: 1; }
+.chart .cursor line { stroke: var(--muted); }
+.tip { position: absolute; padding: 4px 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; box-shadow: 0 2px 8px #0002; pointer-events: none; white-space: nowrap; }
 
 @media (max-width: 900px) {
   main { overflow: auto; }

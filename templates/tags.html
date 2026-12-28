@@ -32,10 +32,18 @@
       </tbody>
     </table>
   </div>
+  {% if tag %}
+  <div class="history" id="history" data-url="{{ url_for('history', plc=plc.name, tag=tag.tag_name) }}">
+    <div class="toolbar"><h2>History of {{ tag.tag_name }}</h2>
+      <span class="segmented" role="group" aria-label="Time range">{% for key, r in history_ranges.items() %}<button type="button" data-range="{{ key }}">{{ r[0] }}</button>{% endfor %}</span>
+    </div>
+    <div id="history-body"><p class="empty">Loading…</p></div>
+  </div>
+  {% endif %}
 </section>
 <aside class="pane">
   <h2 class="bar">{{ tag.tag_name if tag else "New tag" if edit_mode else "Properties" }}</h2>
-  {% if not tag and not edit_mode %}<p class="empty">Select a tag to see its settings.</p>{% else %}
+  {% if not tag and not edit_mode %}<p class="empty">Select a tag to see its history and settings.</p>{% else %}
   <form class="properties" method="post" action="{{ url_for('save_tag', plc=plc.name, tag=tag.tag_name if tag else none) }}">
     <fieldset {{ 'disabled' if not edit_mode }}>
     {% if not tag %}<label for="tag_name">Tag name</label><input id="tag_name" name="tag_name" value="{{ form.tag_name }}" maxlength="100" required>{% endif %}

@@ -4,3 +4,6 @@ __pycache__/
 logs/
 wheels/
 *.tmp
+# Live settings, edited by the app on each machine. historian_config.example.json is the starting point.
+historian_config.json
+historian_config.json.bak

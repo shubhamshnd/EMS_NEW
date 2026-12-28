@@ -10,7 +10,9 @@ from pathlib import Path
 from snap7.server import Server
 from snap7.type import SrvArea
 
-from app import OPEN_POSTS, create_app
+import psycopg2
+
+from app import OPEN_POSTS, axis_ticks, create_app
 import scanner as scanner_module
 from config import Config, clean_times, find
 from scanner import Scanner, Worker, decode, next_capture, now, plan
@@ -98,6 +100,21 @@ def test_app(path):
         assert web.post("/configure/tags?plc=SIM&tag=KWH", data=good | {"offset": 4}).status_code == 302
         w = scanner.workers["SIM"]
         wait_for(lambda: w.values.get("KWH") == 99.0)
+
+        t = now()
+        store.trend = lambda *a: ([(t - timedelta(hours=5), 1.0, 2.0, 3.0), (t, 4.0, 4.0, 4.0)], [(t, 4.0)])
+        page = viewer.get("/history?plc=SIM&tag=KWH&range=24h").text
+        assert '"gap": true' in page and "1 to 3" in page
+        store.captured = lambda *a: [(t, 150.0), (t - timedelta(days=1), 100.0)]
+        assert ">50<" in viewer.get("/history?plc=SIM&tag=KWH&range=captures").text
+
+        def broken(*a):
+            raise psycopg2.OperationalError("down")
+
+        store.captured = broken
+        assert "could not be read" in viewer.get("/history?plc=SIM&tag=KWH&range=captures").text
+        assert viewer.get("/history?plc=SIM&tag=NOPE&range=24h").status_code == 404
+        assert viewer.get("/history?plc=SIM&tag=KWH&range=x").status_code == 404
 
         server.stop()
         wait_for(lambda: w.error, 20)
@@ -202,6 +219,12 @@ def test_value_display():
     assert show(7) == 7
 
 
+def test_axis_ticks():
+    start = datetime(2026, 5, 1, 13, 20).astimezone()
+    ticks = axis_ticks(start, start + timedelta(hours=10), 4 * 3600, "%H:%M")
+    assert [t[1] for t in ticks] == ["16:00", "20:00"] and abs(ticks[0][0] - 160 / 600) < 1e-9
+
+
 def test_buffer_limit():
     store = Store()
     store.MAX_BUFFERED = 5
@@ -213,10 +236,11 @@ def test_buffer_limit():
 if __name__ == "__main__":
     tmp = Path(tempfile.mkdtemp())
     try:
-        test_shipped_config(Path(__file__).with_name("historian_config.json"))
+        test_shipped_config(Path(__file__).with_name("historian_config.example.json"))
         test_decode()
         test_value_display()
         test_availability()
+        test_axis_ticks()
         test_next_capture()
         test_capture()
         test_buffer_limit()
