@@ -13,7 +13,7 @@ Needs Python 3.11 or newer and PostgreSQL. The server must reach the PLCs on TCP
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File install.ps1   # first run creates .env
-   notepad .env                                           # set PGPASSWORD, EDIT_PASSWORD, and HOST if needed
+   notepad .env                                           # set PGPASSWORD, EDIT_PASSWORD, MAX_DB_GB, and HOST if needed
    powershell -ExecutionPolicy Bypass -File install.ps1   # installs and starts it
    ```
 
@@ -67,10 +67,15 @@ SELECT plc, tag, value, ts FROM captured WHERE scheduled = date_trunc('day', now
 
 ## Disk space
 
-1,116 tags every 5 seconds is about 19 million rows, or 2.3 GB, per day. Nothing is deleted automatically. Increase
-the scan interval (60 s needs about 190 MB per day), or install TimescaleDB and run `timescale.sql` to compress older
-data.
+1,116 tags every 5 seconds is about 19 million rows, or 2.3 GB, per day; at 60 seconds it is about 190 MB.
+
+Set `MAX_DB_GB` in `.env` (for example `MAX_DB_GB=200`) and restart the app to limit the database. When it is full, the
+oldest day of readings of all PLCs is deleted, checked every minute. Captures and uptime history are small and are
+kept. Leave a few GB between the limit and the size of the disk. Without `MAX_DB_GB` nothing is deleted.
+
+Configure > Storage shows the size against the limit and the disk, and can clear all stored data of one PLC (edit mode).
 
 ## Test
 
-`python test_app.py` runs against a simulated PLC.
+`python test_app.py` runs against a simulated PLC. `python test_storage.py` needs a PostgreSQL
+login in the `PG*` environment variables; it creates and drops its own database, `plc_monitor_test`.

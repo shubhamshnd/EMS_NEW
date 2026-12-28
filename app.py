@@ -13,6 +13,7 @@ from flask import Flask, abort, flash, redirect, render_template, request, sessi
 
 from config import SIZES, Config, find
 from scanner import Scanner, now
+from storage import GB, Storage, size_limit
 from store import Store, availability
 
 BASE = Path(__file__).resolve().parent
@@ -49,7 +50,7 @@ def axis_ticks(start, end, step, label):
     return ticks
 
 
-def create_app(config, scanner, store, password=""):
+def create_app(config, scanner, store, password="", storage=None):
     app = Flask(__name__)
     app.secret_key = os.urandom(32)  # new on every start, so a restart also ends edit mode
     app.config.update(SESSION_COOKIE_NAME="plc_monitor", SESSION_COOKIE_SAMESITE="Strict")
@@ -73,7 +74,7 @@ def create_app(config, scanner, store, password=""):
             session["edit_until"] = time.time() + EDIT_MINUTES * 60
             return None
         flash("Not saved: edit mode is off. Turn it on at the top right and try again.", "error")
-        page = {"save_tag": "tags", "delete_tag": "tags", "save_timing": "timing"}.get(request.endpoint, "plcs")
+        page = {"save_tag": "tags", "delete_tag": "tags", "save_timing": "timing", "clear_data": "storage_page"}.get(request.endpoint, "plcs")
         return redirect(url_for(page, plc=request.args.get("plc")))
 
     @app.post("/edit")
@@ -132,6 +133,10 @@ def create_app(config, scanner, store, password=""):
         m, sec = divmod(rest, 60)
         return f"{d}d {h}h {m}m" if d else f"{h}h {m}m {sec}s" if h else f"{m}m {sec}s"
 
+    @app.template_filter("size")
+    def size(n):
+        return "–" if n is None else f"{n / GB:,.1f} GB" if n >= GB else f"{n / 1024 ** 2:,.1f} MB"
+
     def host_state(plc):
         """Result of the periodic reachability check."""
         if not plc["enabled"]:
@@ -158,7 +163,7 @@ def create_app(config, scanner, store, password=""):
         hosts = [host_state(p) for p in plcs]
         return {"cfg": config.data, "store": store, "workers": scanner.workers, "status": scanner.status,
                 "host_state": host_state, "scan_state": scan_state, "types": list(SIZES), "history_ranges": HISTORY, "now": now(),
-                "edit_mode": editing(),
+                "edit_mode": editing(), "usage": storage.usage if storage else None,
                 "totals": {s: hosts.count(s) for s in ("UP", "DOWN", "PENDING", "DISABLED")},
                 "tag_count": sum(len(p["tags"]) for p in plcs)}
 
@@ -325,6 +330,38 @@ def create_app(config, scanner, store, password=""):
             return redirect(url_for("timing"))
         return render_template("timing.html", tab="timing", form=fields), 400
 
+    @app.get("/configure/storage")
+    def storage_page():
+        usage, per_day = storage.usage if storage else None, None
+        if usage:
+            per_day = usage["row_bytes"] * sum(
+                len(p["tags"]) * 86400 / p.get("scan_interval", config.data["scan_interval"])
+                for p in config.data["plcs"] if p["enabled"])
+        configured = [p["name"] for p in config.data["plcs"]]
+        removed = sorted(set(usage["plcs"]) - set(configured)) if usage else []
+        return render_template("storage.html", tab="storage_page", limit=storage.limit if storage else None,
+                               cleaning=bool(storage and storage.cleaning), per_day=per_day,
+                               plcs=[(n, True) for n in configured] + [(n, False) for n in removed])
+
+    @app.post("/configure/storage/clear")
+    def clear_data():
+        name = request.args.get("plc")
+        known = {p["name"] for p in config.data["plcs"]} | set((storage.usage or {}).get("plcs", ()))
+        if name not in known:
+            abort(404)
+        try:
+            store.clear(name)
+        except psycopg2.Error:
+            log.exception("clearing %s failed", name)
+            flash(f"{name} was not cleared: the database did not answer. Nothing was deleted.", "error")
+        else:
+            log.warning("%s cleared all stored data of %s", request.remote_addr, name)
+            reports.clear()
+            scanner.wake.set()
+            storage.wake.set()
+            flash(f"All stored data of {name} was deleted. New readings are stored from now on.", "ok")
+        return redirect(url_for("storage_page"))
+
     return app
 
 
@@ -344,8 +381,15 @@ def main():
     store.start()
     scanner = Scanner(config, store)
     scanner.start()
+    try:
+        limit = size_limit(os.environ.get("MAX_DB_GB"))
+    except ValueError as e:
+        log.error("%s; old data will NOT be removed", e)
+        limit = None
+    storage = Storage(store, limit)
+    storage.start()
     from waitress import serve
-    serve(create_app(config, scanner, store, os.environ.get("EDIT_PASSWORD", "")),
+    serve(create_app(config, scanner, store, os.environ.get("EDIT_PASSWORD", ""), storage),
           host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 8080)), threads=8)
 
 

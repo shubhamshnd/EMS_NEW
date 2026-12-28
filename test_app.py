@@ -94,7 +94,7 @@ def test_app(path):
         wait_for(lambda: scanner.status.get("SIM", {}).get("up"))
         assert "12.5" in web.get("/configure/tags?plc=SIM").text
         assert "1 of 2 tags cannot be read" in web.get("/status").text
-        for url in ("/", "/configure/plcs", "/configure/plcs?plc=SIM", "/configure/tags?plc=SIM&tag=KWH", "/configure/timing"):
+        for url in ("/", "/configure/storage", "/configure/plcs", "/configure/plcs?plc=SIM", "/configure/tags?plc=SIM&tag=KWH", "/configure/timing"):
             assert web.get(url).status_code == 200, url
         assert web.get("/configure/plcs?plc=NOPE").status_code == 404
         assert web.post("/configure/tags?plc=SIM&tag=KWH", data=good | {"offset": 4}).status_code == 302

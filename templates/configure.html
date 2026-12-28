@@ -3,7 +3,7 @@
 {% block content %}
 <div class="window">
   <div class="tabs" role="navigation" aria-label="Configure">
-    {% for key, label in (("plcs", "PLCs"), ("tags", "Tags"), ("timing", "Timing")) %}
+    {% for key, label in (("plcs", "PLCs"), ("tags", "Tags"), ("timing", "Timing"), ("storage_page", "Storage")) %}
     <a href="{{ url_for(key) }}" {% if key == tab %}aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
   </div>

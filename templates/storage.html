@@ -1,0 +1,49 @@
+{% extends "configure.html" %}
+{% block panes %}
+{% set disk = usage.disk if usage else none %}
+<section class="pane">
+  <h2 class="bar">Data stored per PLC</h2>
+  <div class="grid" id="storage">
+    <table>
+      <thead><tr><th>PLC</th><th class="n">Readings</th><th class="n">Size (approx.)</th><th>Oldest reading</th>{% if edit_mode %}<th></th>{% endif %}</tr></thead>
+      <tbody>
+      {% for name, configured in plcs %}{% set u = usage.plcs.get(name) if usage else none %}
+        <tr>
+          <td>{{ name }}{% if not configured %} <span class="badge DISABLED">Removed from configuration</span>{% endif %}</td>
+          <td class="n" data-live="rows:{{ name }}">{{ "{:,}".format(u.rows) if u else "–" }}</td>
+          <td class="n" data-live="size:{{ name }}">{{ (u.size if u else none) | size }}</td>
+          <td data-live="oldest:{{ name }}">{{ u.oldest.strftime("%d %b %Y") if u and u.oldest else "–" }}</td>
+          {% if edit_mode %}<td class="n"><form method="post" action="{{ url_for('clear_data', plc=name) }}" data-confirm="Delete ALL stored data of {{ name }}: readings, captures and uptime history? This cannot be undone. Its settings and tags are kept."><button class="danger">Clear data</button></form></td>{% endif %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<aside class="pane">
+  <h2 class="bar">Storage</h2>
+  <div class="storage" data-live="storage">
+  {% if not usage %}<p>Waiting for the database.</p>{% else %}
+    {% if limit %}
+    <p><b>{{ usage.size | size }}</b> of {{ limit | size }} limit</p>
+    <div class="meter" role="img" aria-label="{{ (100 * usage.size / limit) | round | int }}% of the limit used"><i style="width:{{ [100 * usage.size / limit, 100] | min | round(2) }}%"></i></div>
+    {% else %}<p><b>{{ usage.size | size }}</b> used, no limit set</p>{% endif %}
+    {% if disk %}
+    <p>Disk {{ disk[0][:2] }} {{ disk[2] | size }} free of {{ disk[1] | size }}</p>
+    <div class="meter" role="img" aria-label="PLC data {{ (100 * usage.size / disk[1]) | round | int }}%, other files {{ (100 * (disk[1] - disk[2] - usage.size) / disk[1]) | round | int }}% of the disk"><i style="width:{{ (100 * usage.size / disk[1]) | round(2) }}%"></i><i class="other" style="width:{{ ([100 * (disk[1] - disk[2] - usage.size) / disk[1], 0] | max) | round(2) }}%"></i></div>
+    <p class="key"><i></i>PLC data <i class="other"></i>Other files <i class="free"></i>Free</p>
+    {% else %}<p>Free disk space is only shown when PostgreSQL runs on this server.</p>{% endif %}
+    {% set room = [limit - usage.size if limit else none, disk[2] if disk else none] | reject("none") | list %}
+    <dl>
+      <dt>Growth</dt><dd>about {{ per_day | size }} per day</dd>
+      <dt>{{ "Limit reached" if limit and (not disk or limit - usage.size <= disk[2]) else "Disk full" }}</dt><dd>{% if not room or not per_day %}–{% elif room | min <= 0 %}now{% else %}in about {{ (room | min / per_day) | round | int }} days{% endif %}</dd>
+      <dt>Oldest data</dt><dd>{{ usage.oldest.strftime("%d %b %Y") if usage.oldest else "–" }}</dd>
+    </dl>
+    {% if limit and disk and limit - usage.size > disk[2] %}<p class="notice error">The limit is larger than the space on this disk, so the disk fills up first. Lower MAX_DB_GB.</p>{% endif %}
+    {% if cleaning %}<p class="notice ok">Releasing the space of cleared data. This can take a while.</p>{% endif %}
+    <p>{% if limit %}When the limit is reached, the oldest day of readings of all PLCs is removed. Captures and uptime history are kept.{% else %}Nothing is removed automatically. Set MAX_DB_GB in .env on the server, for example MAX_DB_GB=200, and restart the app.{% endif %}</p>
+    {% if not edit_mode %}<p>Turn on edit mode to clear the data of a PLC.</p>{% endif %}
+  {% endif %}
+  </div>
+</aside>
+{% endblock %}
